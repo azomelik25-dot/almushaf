@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c263b">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123653'/%3E%3Cpolygon points='32,8 38,26 56,32 38,38 32,56 26,38 8,32 26,26' fill='%23f2705a'/%3E%3C/svg%3E">
 <title>المصحف القرآني</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -15,6 +18,10 @@
  --star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%230c263b' stroke='%23e2c07a' stroke-width='1.8' stroke-linejoin='round'%3E%3Crect x='8' y='8' width='24' height='24'/%3E%3Crect x='8' y='8' width='24' height='24' transform='rotate(45 20 20)'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='10' fill='none' stroke='%23f2705a' stroke-width='1.6'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{min-height:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.panel>*:not(.ph){width:min(100%,680px);align-self:center}
+.panel>.field{width:min(calc(100% - 24px),656px)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;overscroll-behavior:none}
 body.h{background:var(--navy2)}
 body.rd{position:fixed;inset:0;width:100%;overflow:hidden}
@@ -23,55 +30,70 @@ button:active{opacity:.7}
 input,select{font:inherit}
 .ib{background:transparent;border:0;color:#fff;font-size:19px;width:38px;height:38px;padding:0;border-radius:50%}
 .ib.on{background:rgba(255,255,255,.22)}
+.ib svg{width:21px;height:21px;display:block;margin:auto}
+#hdr,#foot{padding-inline:max(6px,calc((100% - 900px)/2))}
 
 /* ===== الشاشة الرئيسية ===== */
-#home{position:relative;min-height:100vh;background:linear-gradient(180deg,#0e2e48 0,#123a58 420px,var(--navy2) 100%);overflow:hidden}
-#home::after{content:"";position:fixed;bottom:0;left:0;right:0;height:50px;background:linear-gradient(transparent,#faf7f0 65%);z-index:5;pointer-events:none}
-:root[data-theme=dark] #home::after{background:linear-gradient(transparent,#10222f 65%)}
+#home{position:relative;min-height:100vh;min-height:100dvh;overflow:hidden;
+ background:radial-gradient(120% 50% at 75% 0,#1a5671 0,rgba(26,86,113,0) 62%),linear-gradient(180deg,#0b2b42 0,#0f3552 42%,#0c2a40 100%)}
+#home::before{content:"";position:absolute;inset:0 0 auto 0;height:440px;opacity:.07;pointer-events:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='white' stroke-width='1'%3E%3Crect x='12' y='12' width='36' height='36'/%3E%3Crect x='12' y='12' width='36' height='36' transform='rotate(45 30 30)'/%3E%3Ccircle cx='30' cy='30' r='8'/%3E%3C/g%3E%3C/svg%3E") 0 0/60px;
+ -webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
+#frame{position:relative;max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh}
 .orn{position:absolute;pointer-events:none;z-index:1}
-.orn svg{display:block;width:100%;height:100%}
-#oTL{top:0;left:0;width:72px;height:72px}
-#oTR{top:0;right:0;width:72px;height:72px;transform:scaleX(-1)}
-#oTC{top:0;left:50%;width:96px;height:58px;margin-left:-48px}
-#oBL{position:fixed;bottom:0;left:0;width:70px;height:70px;transform:scaleY(-1);z-index:6}
-#oBR{position:fixed;bottom:0;right:0;width:70px;height:70px;transform:scale(-1,-1);z-index:6}
-#oBC{position:fixed;bottom:4px;left:50%;width:160px;height:34px;margin-left:-80px;z-index:7}
-.inner{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:0 14px 90px}
-.hh{position:relative;text-align:center;padding:44px 0 2px}
-.hh h1{margin:0;font-weight:800;font-size:36px;color:#fff7e6;line-height:1.3;text-shadow:0 0 18px rgba(255,220,150,.35)}
-.hh .ib{position:absolute;left:0;top:44px;width:36px;height:36px;font-size:18px;color:#fff;z-index:3;background:rgba(12,38,59,.75);box-shadow:0 0 0 2px var(--gold)}
-.dv{display:flex;align-items:center;gap:8px;width:60%;margin:0 auto 12px}
-.dv::before,.dv::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
-.dv::after{background:linear-gradient(270deg,transparent,var(--gold))}
-.dv i{width:8px;height:8px;border:1.5px solid var(--gold);transform:rotate(45deg)}
-.hs{display:flex;gap:10px;margin:0 0 10px}
-.hs button{flex:1;padding:9px 6px;font-size:14px;border:0;border-radius:14px;background:#fff;color:var(--navy);font-weight:700;box-shadow:0 0 16px rgba(255,255,255,.35)}
-.seg{display:flex;background:rgba(255,255,255,.12);border-radius:14px;padding:3px;margin:0 0 10px}
-.seg button{flex:1;border:0;background:transparent;border-radius:11px;padding:7px;font-size:14px;font-weight:700;color:#e6eef3}
-.seg button.on{background:var(--coral);color:#fff;box-shadow:0 4px 14px rgba(242,112,90,.5)}
+.orn svg{display:block;width:100%;height:100%;overflow:visible}
+#oSL{left:0;top:44px;width:36px;height:72px}
+#oSR{right:0;top:44px;width:36px;height:72px;transform:scaleX(-1)}
+#oTC{top:0;left:50%;width:116px;height:68px;margin-left:-58px}
+#oLan{top:0;right:30px;width:64px;height:106px}
+#oSp{inset:0}
+#botw{position:fixed;left:50%;bottom:0;width:min(100%,520px);height:86px;transform:translateX(-50%);pointer-events:none;z-index:6;background:linear-gradient(transparent,#f8f5ee 62%)}
+#botw .orn{z-index:7}
+#oBL{left:0;bottom:0;width:90px;height:90px;transform:scaleY(-1)}
+#oBR{right:0;bottom:0;width:90px;height:90px;transform:scale(-1,-1)}
+#oBC{left:50%;bottom:6px;width:176px;height:36px;margin-left:-88px}
+.inner{position:relative;z-index:2;padding:0 10px}
+.hh{position:relative;text-align:center;padding:max(34px,calc(env(safe-area-inset-top) + 22px)) 0 0}
+.hh h1{margin:0;font-weight:700;font-size:clamp(30px,9vw,40px);color:#fff4de;line-height:1.5;text-shadow:0 0 16px rgba(255,214,140,.4)}
+.hh .ib{position:absolute;left:10px;top:max(12px,calc(env(safe-area-inset-top) + 6px));width:34px;height:34px;z-index:3}
+.hh .ib svg{width:26px;height:26px}
+.dv{display:flex;align-items:center;justify-content:center;gap:0;width:62%;margin:0 auto 14px}
+.dv::before,.dv::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(216,180,106,.85))}
+.dv::after{background:linear-gradient(270deg,transparent,rgba(216,180,106,.85))}
+.dv i{position:relative;width:9px;height:9px;margin:0 8px;border:1.3px solid var(--gold);transform:rotate(45deg)}
+.dv i::after{content:"";position:absolute;inset:2px;background:var(--coral);border-radius:50%}
+.hs,.seg{margin-inline:12px}
+.hs{display:flex;gap:12px;margin-bottom:12px}
+.hs button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 6px;font-size:15px;font-weight:700;border:0;border-radius:18px;background:#fff;color:var(--navy);box-shadow:0 0 0 1px rgba(255,255,255,.6),0 0 16px rgba(255,255,255,.45)}
+.hs svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round}
+.seg{display:flex;background:rgba(18,78,104,.55);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:4px;margin-bottom:14px}
+.seg button{flex:1;border:0;background:transparent;border-radius:14px;padding:8px 4px;font-size:15px;font-weight:700;color:#f1f6f9}
+.seg button.on{background:linear-gradient(180deg,#ff8a6f,#f2705a);color:#fff;box-shadow:0 4px 14px rgba(242,112,90,.55)}
+.seg button:not(.on)+button:not(.on){border-radius:0;border-inline-start:1px solid rgba(255,255,255,.28)}
 .field{display:block;width:100%;margin:0 0 12px;padding:12px 16px;border:0;border-radius:14px;background:#fff;color:var(--navy)}
-.lp{background:#faf7f0;border-radius:18px;padding:9px;box-shadow:0 8px 30px rgba(0,0,0,.28)}
-.card{display:flex;align-items:center;gap:12px;padding:8px 10px;border:1px solid #efe8d8;background:#fffdf9;border-radius:12px;margin-bottom:8px;cursor:pointer;color:var(--navy)}
+.lp{background:#f8f5ee;border-radius:20px 20px 0 0;padding:10px 10px 96px;min-height:320px;box-shadow:0 -4px 24px rgba(0,0,0,.18)}
+.card{display:flex;align-items:center;gap:12px;padding:9px 10px;border:1px solid #f0e9dc;background:#fffdf9;border-radius:14px;margin-bottom:9px;cursor:pointer;color:var(--navy);box-shadow:0 1px 6px rgba(20,40,60,.05)}
 .card:last-child{margin-bottom:0}
 .card:active{background:#f1ece0}
-.card .no{flex:none;width:38px;height:38px;border-radius:10px;background:var(--coral);color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px;box-shadow:0 3px 8px rgba(242,112,90,.4)}
-.card b{display:block;font-size:15px;font-weight:700}
-.card small{display:block;color:#5d7282;font-size:12px}
-.card .cn::before{content:"";display:inline-block;width:12px;height:12px;margin-inline-end:5px;vertical-align:-1px;background:var(--star2) center/contain no-repeat}
+.card .no{flex:none;width:40px;height:40px;border-radius:11px;background:linear-gradient(180deg,#f78068,#f2705a);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;box-shadow:0 3px 9px rgba(242,112,90,.4)}
+.card b{display:block;font-size:16px;font-weight:700;line-height:1.5}
+.card small{display:block;color:#5d7282;font-size:12.5px;line-height:1.5}
+.card .cn::before{content:"";display:inline-block;width:13px;height:13px;margin-inline-end:5px;vertical-align:-2px;background:var(--star2) center/contain no-repeat}
 .card .vt{font-family:"Amiri Quran",serif;font-size:15px}
 .card .del{margin-inline-start:auto;padding:4px 10px;font-size:12px;color:var(--navy)}
 .cont{background:var(--navy);border-color:var(--navy);color:#fff}
 .cont small{color:#cfe0ea}
-.cont .no{background:var(--coral)}
 .sh{font-weight:800;font-size:14px;color:var(--navy);margin:10px 4px 6px}
 .sh:first-child{margin-top:4px}
 .empty{color:#5d7282;text-align:center;padding:10px;border:1px dashed #d9cfb8;border-radius:12px;font-size:14px}
 :root[data-theme=dark] .lp{background:#10222f}
+:root[data-theme=dark] #botw{background:linear-gradient(transparent,#10222f 62%)}
 :root[data-theme=dark] .card{background:#16303f;border-color:#25415a;color:#e8eef2}
 :root[data-theme=dark] .card small{color:#a6bbc7}
-:root[data-theme=dark] .sh{color:#e8eef2}
-:root[data-theme=dark] .card .del{color:#e8eef2}
-:root[data-theme=dark] .cont{background:var(--navy)}
+:root[data-theme=dark] .sh,:root[data-theme=dark] .card .del{color:#e8eef2}
+@media(hover:hover){.card:hover{box-shadow:0 4px 14px rgba(20,40,60,.14);transform:translateY(-1px)}.hs button:hover{box-shadow:0 0 0 1px #fff,0 0 22px rgba(255,255,255,.65)}.seg button:not(.on):hover{background:rgba(255,255,255,.08)}.card,.hs button{transition:.15s}}
+@media(max-width:340px){.hs button,.seg button{font-size:13px}.card b{font-size:15px}#oBL,#oBR{width:70px;height:70px}}
+@media(min-width:700px){.card b{font-size:17px}.hs button,.seg button{font-size:16px}}
 
 /* ===== القراءة ===== */
 #hdr{position:fixed;top:0;inset-inline:0;z-index:10;height:48px;background:var(--hdr);color:#fff;display:none;align-items:center;gap:2px;padding:0 6px;border-bottom:2px solid var(--gold)}
@@ -100,7 +122,7 @@ input,select{font:inherit}
 .ph{height:48px;flex:none;background:var(--hdr);color:#fff;display:flex;align-items:center;gap:6px;padding:0 8px;font-weight:700;border-bottom:2px solid var(--gold)}
 .ph span{flex:1}
 .pb{flex:1;overflow:auto}
-.panel .field{width:calc(100% - 24px);margin:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.panel .field{width:calc(100% - 24px);max-width:656px;margin:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 #sres{padding:0 12px 16px}
 #sres .card{background:var(--panel);border-color:var(--line);color:var(--ink)}
 #sres .card small{color:var(--muted)}
@@ -145,15 +167,17 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 
 <!-- الشاشة الرئيسية -->
 <section id="home">
- <div class="orn" id="oTL"></div><div class="orn" id="oTR"></div><div class="orn" id="oTC"></div>
- <div class="inner">
-  <div class="hh"><button class="ib" id="hSet" aria-label="الإعدادات">⚙</button><h1>المصحف</h1></div>
-  <div class="dv"><i></i></div>
-  <div class="hs"><button id="hsS">🔍 بحث عن سورة</button><button id="hsW">🔍 بحث عن كلمات</button></div>
-  <div class="seg"><button data-tab="s" class="on">السور</button><button data-tab="j">الأجزاء</button><button data-tab="b">المرجعية</button></div>
-  <div class="lp"><div id="cont"></div><div id="idxlist"></div></div>
+ <div id="frame">
+  <div class="orn" id="oSL"></div><div class="orn" id="oSR"></div><div class="orn" id="oTC"></div><div class="orn" id="oLan"></div><div class="orn" id="oSp"></div>
+  <div class="inner">
+   <div class="hh"><button class="ib" id="hSet" aria-label="الإعدادات" data-ic="gear"></button><h1>المصحف</h1></div>
+   <div class="dv"><i></i></div>
+   <div class="hs"><button id="hsS"><span data-ic="search"></span>بحث عن سورة</button><button id="hsW"><span data-ic="search"></span>بحث عن كلمات</button></div>
+   <div class="seg"><button data-tab="s" class="on">السور</button><button data-tab="j">الأجزاء</button><button data-tab="b">المرجعية</button></div>
+   <div class="lp"><div id="cont"></div><div id="idxlist"></div></div>
+  </div>
  </div>
- <div class="orn" id="oBL"></div><div class="orn" id="oBR"></div><div class="orn" id="oBC"></div>
+ <div id="botw"><div class="orn" id="oBL"></div><div class="orn" id="oBR"></div><div class="orn" id="oBC"></div></div>
 </section>
 
 <!-- القراءة -->
@@ -161,8 +185,8 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
  <button class="ib" id="bBack" aria-label="رجوع">→</button>
  <div class="ttl" id="ttl"></div>
  <button class="ib" id="bBm" aria-label="مرجعية الصفحة">☆</button>
- <button class="ib" id="bSearch" aria-label="بحث">🔍</button>
- <button class="ib" id="bSet" aria-label="الإعدادات">⚙</button>
+ <button class="ib" id="bSearch" aria-label="بحث" data-ic="search"></button>
+ <button class="ib" id="bSet" aria-label="الإعدادات" data-ic="gear"></button>
 </div>
 <main id="reader"><div class="sheet" id="shC"></div><div class="sheet" id="shN"></div><div class="sheet" id="shP"></div></main>
 <div id="foot"><button id="bPrev">▶ السابقة</button><span class="pn" id="fpg"></span><button id="bNext">التالية ◀</button></div>
@@ -178,7 +202,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 <section class="panel" id="pSearch">
  <div class="ph"><button class="ib" data-close>✕</button><span>البحث عن كلمات</span></div>
  <form id="sf"><input class="field" id="q" placeholder="اكتب كلمة أو آية…  أو مرجعاً مثل 2:255" autocomplete="off" enterkeyhint="search"></form>
- <div class="scope"><button type="button" data-scope="all" class="on">كل القرآن</button><button type="button" data-scope="sura">السورة الحالية</button><button type="button" id="bImgSearch">🖼️ بحث صور</button></div>
+ <div class="scope"><button type="button" data-scope="all" class="on">كل القرآن</button><button type="button" data-scope="sura">السورة الحالية</button><button type="button" id="bImgSearch">بحث صور</button></div>
  <div class="pb" id="results"><div class="msg">اكتب ما تبحث عنه</div></div>
 </section>
 
@@ -221,16 +245,29 @@ const BGS=[{c:'#f6f1e4'},{c:'#ffffff'},{c:'#efe0c3'},{c:'#e3e8e4'},
  {c:'#121816',d:1},{c:'#0a0e14',d:1},{c:'#1d1a15',d:1},{c:'#000000',d:1}];
 
 /* ---------- زخارف الشاشة الرئيسية ---------- */
+const IC={
+ gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+ search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'};
 function starPts(cx,cy,r1,r2,n){const p=[];for(let i=0;i<n*2;i++){const r=i%2?r2:r1,a=(-90+i*180/n)*Math.PI/180;p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1))}return p.join(' ')}
-function mosaic(){const PAL=['#f2705a','#123653','#3a8a99','#f7b59b','#1d4d6b','#e8553f'],R=[150,122,96,72,50,30,12];let p='';
- for(let k=0;k<R.length-1;k++){const r1=R[k],r0=R[k+1],off=(k%2)*7.5;
-  for(let j=-1;j<7;j++){const a1=(j*15+off)*Math.PI/180,a2=((j+1)*15+off)*Math.PI/180,f=PAL[(k*5+(j+1)*3)%6],c=Math.cos,s=Math.sin;
-   p+=`<path d="M${r1*c(a1)},${r1*s(a1)}A${r1},${r1} 0 0 1 ${r1*c(a2)},${r1*s(a2)}L${r0*c(a2)},${r0*s(a2)}A${r0},${r0} 0 0 0 ${r0*c(a1)},${r0*s(a1)}Z" fill="${f}" stroke="#e9c98a" stroke-width="1"/>`}}
- return `<svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">${p}</svg>`}
+const PAL=['#f2705a','#123653','#3a8a99','#f7b59b','#1d4d6b','#e8553f','#2b7a8a'];
+/* فسيفساء حلقية: من زاوية a0 إلى a1 (بالدرجات) */
+function mosaicPaths(a0,a1,R,ringW,sec,hole){let p='',k=0;
+ for(let r1=R;r1-ringW>=hole;r1-=ringW,k++){const r0=r1-ringW,off=(k%2)*sec/2;
+  for(let a=a0-sec;a<a1+sec;a+=sec){const A=(a+off)*Math.PI/180,B=(a+sec+off)*Math.PI/180,c=Math.cos,n=Math.sin,f=PAL[(k*3+Math.round(a/sec)*5+70)%PAL.length];
+   p+=`<path d="M${(r1*c(A)).toFixed(1)},${(r1*n(A)).toFixed(1)}A${r1},${r1} 0 0 1 ${(r1*c(B)).toFixed(1)},${(r1*n(B)).toFixed(1)}L${(r0*c(B)).toFixed(1)},${(r0*n(B)).toFixed(1)}A${r0},${r0} 0 0 0 ${(r0*c(A)).toFixed(1)},${(r0*n(A)).toFixed(1)}Z" fill="${f}" stroke="#e9c98a" stroke-width=".7"/>`}}
+ return p}
+function petals(n,len,w,fill,rot){let p='';for(let i=0;i<n;i++)p+=`<path d="M0,0Q${w},${-len*.5} 0,${-len}Q${-w},${-len*.5} 0,0Z" transform="rotate(${(rot||0)+i*360/n})" fill="${fill}" stroke="#e9c98a" stroke-width=".6"/>`;return p}
+function spark(x,y,r,op){return `<svg viewBox="-10 -10 20 20" style="position:absolute;left:${x};top:${y};width:${r}px;height:${r}px;opacity:${op};filter:drop-shadow(0 0 4px #ffd99a)"><polygon points="${starPts(0,0,9,1.6,4)}" fill="#ffe2a8"/></svg>`}
 function initOrn(){
- const m=mosaic();['oTL','oTR','oBL','oBR'].forEach(i=>$('#'+i).innerHTML=m);
- $('#oTC').innerHTML=`<svg viewBox="-65 0 130 78" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="gl"><stop offset="0" stop-color="#fff6d8"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient></defs><circle cx="0" cy="0" r="70" fill="url(#gl)" opacity=".55"/><polygon points="${starPts(0,0,62,30,16)}" fill="#3a8a99" stroke="#e9c98a"/><polygon points="${starPts(0,0,44,22,8)}" fill="#f2705a" stroke="#e9c98a"/><polygon points="${starPts(0,0,28,14,8)}" fill="#fff0d0"/><circle r="8" fill="#fff"/></svg>`;
- $('#oBC').innerHTML=`<svg viewBox="0 0 220 46" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="23" x2="82" y2="23" stroke="#123653" stroke-width="1.5"/><line x1="138" y1="23" x2="210" y2="23" stroke="#123653" stroke-width="1.5"/><rect x="6" y="19" width="8" height="8" transform="rotate(45 10 23)" fill="#f2705a"/><rect x="206" y="19" width="8" height="8" transform="rotate(45 210 23)" fill="#f2705a"/><polygon points="${starPts(110,23,22,10,8)}" fill="#123653" stroke="#d8b46a" stroke-width="1.2"/><polygon points="${starPts(110,23,14,6,8)}" fill="#f2705a"/><circle cx="110" cy="23" r="3.5" fill="#fff3d6"/></svg>`}
+ const quarter=`<svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">${mosaicPaths(0,90,150,17,12,14)}</svg>`;
+ $('#oBL').innerHTML=$('#oBR').innerHTML=quarter;
+ $('#oSL').innerHTML=$('#oSR').innerHTML=`<svg viewBox="0 -75 75 150" xmlns="http://www.w3.org/2000/svg">${mosaicPaths(-90,90,75,9,15,8)}<circle r="6" fill="#fff0cf"/></svg>`;
+ $('#oTC').innerHTML=`<svg viewBox="-60 -22 120 76" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="gl"><stop offset="0" stop-color="#ffe9b8"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/></radialGradient></defs><circle r="58" fill="url(#gl)" opacity=".6"/>${petals(16,54,8,'#3a8a99',0)}${petals(12,42,8,'#f2705a',15)}${petals(8,30,7,'#123653',0)}${petals(8,22,6,'#f7b59b',22.5)}<circle r="8" fill="#fff6dc"/><circle r="4" fill="#ffd27a"/></svg>`;
+ $('#oLan').innerHTML=`<svg viewBox="0 0 64 106" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#e7c37a" stroke-width=".8"><path d="M10 0V58M32 0V86M54 0V44"/><polygon points="${starPts(10,66,7,3,4)}" fill="#ffe2a8" stroke="none"/><polygon points="${starPts(32,94,8,3.2,4)}" fill="#ffe2a8" stroke="none"/><polygon points="${starPts(54,52,6,2.6,4)}" fill="#ffe2a8" stroke="none"/><rect x="29" y="38" width="6" height="6" transform="rotate(45 32 41)" fill="#f2705a" stroke="none"/><rect x="7" y="30" width="6" height="6" transform="rotate(45 10 33)" fill="#3a8a99" stroke="none"/><rect x="51" y="20" width="6" height="6" transform="rotate(45 54 23)" fill="#f2705a" stroke="none"/></svg>`;
+ $('#oSp').innerHTML=spark('24%','100px',16,.9)+spark('80%','112px',11,.8)+spark('12%','150px',9,.6)+spark('88%','160px',9,.55);
+ $('#oBC').innerHTML=`<svg viewBox="0 0 176 36" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="18" x2="64" y2="18" stroke="#123653" stroke-width="1.4"/><line x1="112" y1="18" x2="168" y2="18" stroke="#f2705a" stroke-width="1.4"/><rect x="4" y="14" width="8" height="8" transform="rotate(45 8 18)" fill="#123653"/><rect x="164" y="14" width="8" height="8" transform="rotate(45 168 18)" fill="#f2705a"/><polygon points="${starPts(88,18,17,8,8)}" fill="#123653" stroke="#d8b46a" stroke-width="1"/><polygon points="${starPts(88,18,11,5,8)}" fill="#f2705a"/><circle cx="88" cy="18" r="3" fill="#fff3d6"/></svg>`;
+ $$('[data-ic]').forEach(e=>e.innerHTML=IC[e.dataset.ic]);
+ $$('.hs [data-ic]').forEach(e=>e.style.display='contents')}
 
 /* ---------- تطبيع النص العربي ---------- */
 const DIAC=/[ـً-ٰٟۖ-ۭ࣓-ࣿ]/;
