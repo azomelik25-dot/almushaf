@@ -27,42 +27,42 @@ input,select{font:inherit}
 #home{position:relative;min-height:100vh;background:linear-gradient(180deg,#0e2e48 0,#123a58 420px,var(--navy2) 100%);overflow:hidden}
 .orn{position:absolute;pointer-events:none;z-index:1}
 .orn svg{display:block;width:100%;height:100%}
-#oTL{top:0;left:0;width:100px;height:100px}
-#oTR{top:0;right:0;width:100px;height:100px;transform:scaleX(-1)}
-#oTC{top:0;left:50%;width:130px;height:78px;margin-left:-65px}
-#oBL{position:fixed;bottom:0;left:0;width:100px;height:100px;transform:scaleY(-1);z-index:6}
-#oBR{position:fixed;bottom:0;right:0;width:100px;height:100px;transform:scale(-1,-1);z-index:6}
-#oBC{position:fixed;bottom:6px;left:50%;width:220px;height:46px;margin-left:-110px;z-index:7}
-.inner{position:relative;z-index:2;max-width:640px;margin:0 auto;padding:0 16px 120px}
-.hh{position:relative;text-align:center;padding:60px 0 6px}
-.hh h1{margin:0;font-weight:800;font-size:52px;color:#fff7e6;line-height:1.3;text-shadow:0 0 18px rgba(255,220,150,.35)}
-.hh .ib{position:absolute;left:-4px;top:14px;color:#fff;z-index:3;background:rgba(12,38,59,.75);box-shadow:0 0 0 2px var(--gold)}
-.dv{display:flex;align-items:center;gap:8px;width:70%;margin:2px auto 16px}
+#oTL{top:0;left:0;width:72px;height:72px}
+#oTR{top:0;right:0;width:72px;height:72px;transform:scaleX(-1)}
+#oTC{top:0;left:50%;width:96px;height:58px;margin-left:-48px}
+#oBL{position:fixed;bottom:0;left:0;width:70px;height:70px;transform:scaleY(-1);z-index:6}
+#oBR{position:fixed;bottom:0;right:0;width:70px;height:70px;transform:scale(-1,-1);z-index:6}
+#oBC{position:fixed;bottom:4px;left:50%;width:160px;height:34px;margin-left:-80px;z-index:7}
+.inner{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:0 14px 90px}
+.hh{position:relative;text-align:center;padding:44px 0 2px}
+.hh h1{margin:0;font-weight:800;font-size:36px;color:#fff7e6;line-height:1.3;text-shadow:0 0 18px rgba(255,220,150,.35)}
+.hh .ib{position:absolute;left:0;top:44px;width:36px;height:36px;font-size:18px;color:#fff;z-index:3;background:rgba(12,38,59,.75);box-shadow:0 0 0 2px var(--gold)}
+.dv{display:flex;align-items:center;gap:8px;width:60%;margin:0 auto 12px}
 .dv::before,.dv::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
 .dv::after{background:linear-gradient(270deg,transparent,var(--gold))}
 .dv i{width:8px;height:8px;border:1.5px solid var(--gold);transform:rotate(45deg)}
-.hs{display:flex;gap:12px;margin:0 0 14px}
-.hs button{flex:1;padding:12px 8px;border:0;border-radius:16px;background:#fff;color:var(--navy);font-weight:700;box-shadow:0 0 16px rgba(255,255,255,.35)}
-.seg{display:flex;background:rgba(255,255,255,.12);border-radius:16px;padding:4px;margin:0 0 14px}
-.seg button{flex:1;border:0;background:transparent;border-radius:13px;padding:10px;font-weight:700;color:#e6eef3}
+.hs{display:flex;gap:10px;margin:0 0 10px}
+.hs button{flex:1;padding:9px 6px;font-size:14px;border:0;border-radius:14px;background:#fff;color:var(--navy);font-weight:700;box-shadow:0 0 16px rgba(255,255,255,.35)}
+.seg{display:flex;background:rgba(255,255,255,.12);border-radius:14px;padding:3px;margin:0 0 10px}
+.seg button{flex:1;border:0;background:transparent;border-radius:11px;padding:7px;font-size:14px;font-weight:700;color:#e6eef3}
 .seg button.on{background:var(--coral);color:#fff;box-shadow:0 4px 14px rgba(242,112,90,.5)}
 .field{display:block;width:100%;margin:0 0 12px;padding:12px 16px;border:0;border-radius:14px;background:#fff;color:var(--navy)}
-.lp{background:#faf7f0;border-radius:22px;padding:12px;box-shadow:0 8px 30px rgba(0,0,0,.28)}
-.card{display:flex;align-items:center;gap:14px;padding:12px;border:1px solid #efe8d8;background:#fffdf9;border-radius:14px;margin-bottom:10px;cursor:pointer;color:var(--navy)}
+.lp{background:#faf7f0;border-radius:18px;padding:9px;box-shadow:0 8px 30px rgba(0,0,0,.28)}
+.card{display:flex;align-items:center;gap:12px;padding:8px 10px;border:1px solid #efe8d8;background:#fffdf9;border-radius:12px;margin-bottom:8px;cursor:pointer;color:var(--navy)}
 .card:last-child{margin-bottom:0}
 .card:active{background:#f1ece0}
-.card .no{flex:none;width:46px;height:46px;border-radius:12px;background:var(--coral);color:#fff;display:grid;place-items:center;font-weight:700;font-size:19px;box-shadow:0 4px 10px rgba(242,112,90,.4)}
-.card b{display:block;font-size:18px;font-weight:700}
-.card small{display:block;color:#5d7282;font-size:14px}
-.card .cn::before{content:"";display:inline-block;width:14px;height:14px;margin-inline-end:6px;vertical-align:-2px;background:var(--star2) center/contain no-repeat}
-.card .vt{font-family:"Amiri Quran",serif;font-size:17px}
-.card .del{margin-inline-start:auto;padding:6px 12px;font-size:13px;color:var(--navy)}
+.card .no{flex:none;width:38px;height:38px;border-radius:10px;background:var(--coral);color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px;box-shadow:0 3px 8px rgba(242,112,90,.4)}
+.card b{display:block;font-size:15px;font-weight:700}
+.card small{display:block;color:#5d7282;font-size:12px}
+.card .cn::before{content:"";display:inline-block;width:12px;height:12px;margin-inline-end:5px;vertical-align:-1px;background:var(--star2) center/contain no-repeat}
+.card .vt{font-family:"Amiri Quran",serif;font-size:15px}
+.card .del{margin-inline-start:auto;padding:4px 10px;font-size:12px;color:var(--navy)}
 .cont{background:var(--navy);border-color:var(--navy);color:#fff}
 .cont small{color:#cfe0ea}
 .cont .no{background:var(--coral)}
-.sh{font-weight:800;color:var(--navy);margin:14px 4px 8px}
+.sh{font-weight:800;font-size:14px;color:var(--navy);margin:10px 4px 6px}
 .sh:first-child{margin-top:4px}
-.empty{color:#5d7282;text-align:center;padding:14px;border:1px dashed #d9cfb8;border-radius:12px;font-size:14px}
+.empty{color:#5d7282;text-align:center;padding:10px;border:1px dashed #d9cfb8;border-radius:12px;font-size:14px}
 :root[data-theme=dark] .lp{background:#10222f}
 :root[data-theme=dark] .card{background:#16303f;border-color:#25415a;color:#e8eef2}
 :root[data-theme=dark] .card small{color:#a6bbc7}
@@ -97,7 +97,10 @@ input,select{font:inherit}
 .ph{height:54px;flex:none;background:var(--hdr);color:#fff;display:flex;align-items:center;gap:6px;padding:0 8px;font-weight:700;border-bottom:2px solid var(--gold)}
 .ph span{flex:1}
 .pb{flex:1;overflow:auto}
-.pb .field{width:calc(100% - 24px);margin:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.panel .field{width:calc(100% - 24px);margin:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+#sres{padding:0 12px 16px}
+#sres .card{background:var(--panel);border-color:var(--line);color:var(--ink)}
+#sres .card small{color:var(--muted)}
 .res{margin:10px 12px;padding:10px 12px;border:1px solid var(--line);background:var(--panel);border-radius:12px}
 .res .ref{font-weight:600;color:var(--coral);margin-bottom:2px;cursor:pointer}
 .res .t{font-family:"Amiri Quran",serif;font-size:24px;line-height:2.1;cursor:pointer}
@@ -144,7 +147,6 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
   <div class="hh"><button class="ib" id="hSet" aria-label="الإعدادات">⚙</button><h1>المصحف</h1></div>
   <div class="dv"><i></i></div>
   <div class="hs"><button id="hsS">🔍 بحث عن سورة</button><button id="hsW">🔍 بحث عن كلمات</button></div>
-  <input class="field" id="idxq" placeholder="اكتب اسم السورة أو رقمها…" hidden>
   <div class="seg"><button data-tab="s" class="on">السور</button><button data-tab="j">الأجزاء</button><button data-tab="b">المرجعية</button></div>
   <div class="lp"><div id="cont"></div><div id="idxlist"></div></div>
  </div>
@@ -161,6 +163,13 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 </div>
 <main id="reader"><div class="sheet" id="shC"></div><div class="sheet" id="shN"></div><div class="sheet" id="shP"></div></main>
 <div id="foot"><button id="bPrev">▶ السابقة</button><span class="pn" id="fpg"></span><button id="bNext">التالية ◀</button></div>
+
+<!-- البحث عن سورة -->
+<section class="panel" id="pSura">
+ <div class="ph"><button class="ib" data-close>✕</button><span>بحث عن سورة</span></div>
+ <input class="field" id="sq" placeholder="اسم السورة أو رقمها" autocomplete="off">
+ <div class="pb" id="sres"></div>
+</section>
 
 <!-- البحث -->
 <section class="panel" id="pSearch">
@@ -266,13 +275,12 @@ function refreshMarks(){
  const on=isBm('p',page);$('#bBm').textContent=on?'★':'☆';$('#bBm').classList.toggle('on',on)}
 
 /* ---------- الشاشة الرئيسية ---------- */
-let tab='s',searching=false;
+let tab='s';
 function renderCont(){
  const l=store.get('last',null),e=l&&l.s?find(l.s,l.i):null;
  $('#cont').innerHTML=e?`<div class="card cont" data-p="${e.a.p}"><span class="no">›</span><div><small>متابعة القراءة</small><b>سورة ${e.s.name}</b><small>صفحة ${e.a.p}</small></div></div>`:''}
 function renderIndex(){
- const q=norm($('#idxq').value),box=$('#idxlist');let h='';
- $('#idxq').hidden=!(searching&&tab!=='b');
+ const q='',box=$('#idxlist');let h='';
  if(tab==='s'){
   S.filter(s=>!q||norm(s.name).includes(q)||String(s.n)===q).forEach(s=>{
    h+=`<div class="card" data-p="${s.ayahs[0].p}" data-s="${s.n}" data-i="1"><span class="no">${s.n}</span><div><b>سورة ${s.name}</b><small class="cn">${cnt(s.ayahs.length)}</small></div></div>`})
@@ -290,9 +298,13 @@ function renderIndex(){
  }
  box.innerHTML=h||'<div class="empty">لا توجد نتائج</div>';
 }
-$$('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;$$('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));$('#idxq').value='';renderIndex()});
-$('#idxq').oninput=renderIndex;
-$('#hsS').onclick=()=>{searching=true;if(tab==='b')$('[data-tab=s]').click();renderIndex();$('#idxq').focus()};
+$$('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;$$('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));renderIndex()});
+function renderSuraSearch(){
+ const q=norm($('#sq').value.trim());
+ $('#sres').innerHTML=S.filter(s=>!q||norm(s.name).includes(q)||String(s.n)===q).map(s=>`<div class="card" data-p="${s.ayahs[0].p}" data-s="${s.n}" data-i="1"><span class="no">${s.n}</span><div><b>سورة ${s.name}</b><small class="cn">${cnt(s.ayahs.length)}</small></div></div>`).join('')||'<div class="msg">لا توجد نتائج</div>'}
+$('#hsS').onclick=()=>{openPanel('#pSura');$('#sq').value='';renderSuraSearch();setTimeout(()=>$('#sq').focus(),50)};
+$('#sq').oninput=renderSuraSearch;
+$('#sres').onclick=onCard;
 $('#hsW').onclick=openSearch;
 $('#hSet').onclick=$('#bSet').onclick=()=>openPanel('#pSet');
 function onCard(e){
