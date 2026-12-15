@@ -25,6 +25,8 @@ input,select{font:inherit}
 
 /* ===== الشاشة الرئيسية ===== */
 #home{position:relative;min-height:100vh;background:linear-gradient(180deg,#0e2e48 0,#123a58 420px,var(--navy2) 100%);overflow:hidden}
+#home::after{content:"";position:fixed;bottom:0;left:0;right:0;height:50px;background:linear-gradient(transparent,#faf7f0 65%);z-index:5;pointer-events:none}
+:root[data-theme=dark] #home::after{background:linear-gradient(transparent,#10222f 65%)}
 .orn{position:absolute;pointer-events:none;z-index:1}
 .orn svg{display:block;width:100%;height:100%}
 #oTL{top:0;left:0;width:72px;height:72px}
