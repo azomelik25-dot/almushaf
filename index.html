@@ -115,19 +115,23 @@ input,select{font:inherit}
 .w{cursor:pointer}
 .num{display:inline-grid;place-items:center;--n:calc(var(--fs)*1.15);width:var(--n);height:var(--n);margin:0 4px;vertical-align:middle;background:var(--star) center/contain no-repeat;font:700 calc(var(--fs)*.4)/1 Cairo,sans-serif;color:var(--navy)}
 :root[data-theme=dark] .num{color:var(--gold)}
-#foot{flex:none;position:relative;z-index:9;height:calc(34px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--hdr);border-top:2px solid var(--gold);color:#fff;display:flex;align-items:center;justify-content:space-between}
+#foot{flex:none;position:relative;z-index:9;height:calc(34px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--hdr);color:#fff;display:flex;align-items:center;justify-content:space-between}
 #foot .mid{display:flex;align-items:center;gap:8px}
 #foot .pn{font-weight:700;font-size:13px;color:#fff}
-#foot button{padding:2px 12px;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:transparent;color:#fff;box-shadow:none}
+#foot button{padding:2px 12px;font-size:12px;font-weight:700;border:0;border-radius:10px;background:linear-gradient(180deg,#fd7c60,#fa6f50);color:#fff;box-shadow:0 2px 6px rgba(250,111,80,.4)}
+#foot .sn2{font-size:12px;font-weight:600;color:#fff;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #foot .ix{width:30px;height:26px;padding:0;display:grid;place-items:center}
 #foot .ix svg{width:17px;height:17px}
 #shade{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;display:none}
 #ixs{position:fixed;left:50%;bottom:0;width:min(100%,560px);height:72vh;height:72dvh;transform:translate(-50%,105%);transition:transform .25s;z-index:61;background:var(--panel);border-radius:20px 20px 0 0;display:flex;flex-direction:column;box-shadow:0 -8px 28px rgba(0,0,0,.35)}
 #ixs.on{transform:translate(-50%,0)}
-.ixh{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
-.ixh b{flex:1;font-size:16px}
-.ixh button{padding:5px 12px;font-size:13px;border-radius:10px}
-.ixh .ixc{width:34px;padding:5px 0}
+.ixh{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.ixh input{flex:1;min-width:0;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:13px}
+.ixh button{display:flex;align-items:center;gap:5px;padding:7px 9px;font-size:12px;font-weight:700;white-space:nowrap;border:0;border-radius:10px;background:linear-gradient(180deg,#fd7c60,#fa6f50);color:#fff;box-shadow:0 2px 6px rgba(250,111,80,.35)}
+.ixh button svg{width:14px;height:14px;display:block}
+.ixh button.on{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--coral)}
+.ixh .ixc{width:32px;justify-content:center;padding:7px 0}
+#ixl .card .del{background:linear-gradient(180deg,#fd7c60,#fa6f50);color:#fff;border:0}
 #ixl{flex:1;overflow:auto;padding:8px 10px 14px}
 #ixl .card{background:var(--panel);border-color:var(--line);color:var(--ink)}
 #ixl .card small{color:var(--muted)}
@@ -199,7 +203,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 <!-- القراءة -->
 <div id="rd">
 <main id="reader"><div class="sheet" id="shC"></div><div class="sheet" id="shN"></div><div class="sheet" id="shP"></div></main>
-<div id="foot"><button id="bPrev">▶ السابقة</button><div class="mid"><button class="ix" id="bIdx" aria-label="فهرس السور" data-ic="list"></button><span class="pn" id="fpg"></span></div><button id="bNext">التالية ◀</button></div>
+<div id="foot"><button id="bPrev">▶ السابقة</button><div class="mid"><span class="sn2" id="fsn"></span><button class="ix" id="bIdx" aria-label="فهرس السور" data-ic="list"></button><span class="pn" id="fpg"></span></div><button id="bNext">التالية ◀</button></div>
 </div>
 
 <!-- البحث عن سورة -->
@@ -231,7 +235,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 </section>
 
 <div id="shade"></div>
-<div id="ixs"><div class="ixh"><b>فهرس السور</b><button id="ixHome">الرئيسية</button><button class="ixc" id="ixClose" aria-label="إغلاق">✕</button></div><div id="ixl"></div></div>
+<div id="ixs"><div class="ixh"><input id="ixq" type="search" placeholder="بحث عن سورة" autocomplete="off"><button id="ixBm"><span data-ic="bm"></span>المرجعية</button><button id="ixHome"><span data-ic="home"></span>الرئيسية</button><button class="ixc" id="ixClose" aria-label="إغلاق">✕</button></div><div id="ixl"></div></div>
 
 <div id="pop">
  <div id="brp" dir="ltr"><button data-br="-1" aria-label="خفض">−</button><span id="brv"></span><button data-br="1" aria-label="زيادة">+</button></div>
@@ -269,6 +273,7 @@ const IC={
  list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg>',
  bm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>',
  page:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg>'};
 function starPts(cx,cy,r1,r2,n){const p=[];for(let i=0;i<n*2;i++){const r=i%2?r2:r1,a=(-90+i*180/n)*Math.PI/180;p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1))}return p.join(' ')}
 /* فسيفساء خلايا عضوية (فورونوي) بألوان الصورة */
@@ -402,7 +407,7 @@ function fill(){
  sh.c.scrollTop=sh.n.scrollTop=sh.p.scrollTop=0;place(0,false);refreshMarks()}
 function pageChanged(){
  const f=PAGES[page]&&PAGES[page][0];if(!f)return;
-  $('#fpg').textContent='صفحة '+page;
+  $('#fpg').textContent='صفحة '+page;$('#fsn').textContent='سورة '+f.s.name;
  store.set('last',{s:f.s.n,i:f.a.i,p:page});refreshMarks()}
 /* تقليب سلس: dir=+1 للصفحة التالية، -1 للسابقة */
 function flip(dir){
@@ -536,15 +541,32 @@ if(window.visualViewport){visualViewport.addEventListener('resize',syncVV);visua
 addEventListener('resize',syncVV);addEventListener('orientationchange',()=>setTimeout(syncVV,300));
 
 /* فهرس السور داخل القراءة */
+let ixMode='s';
+function ixCard(s){return `<div class="card" data-p="${s.ayahs[0].p}" data-s="${s.n}" data-i="1"><span class="no">${s.n}</span><div><b>سورة ${s.name}</b><small class="cn">${cnt(s.ayahs.length)}</small></div></div>`}
+function renderIx(){
+ const q=norm($('#ixq').value.trim()),box=$('#ixl');let h='';
+ if(ixMode==='s'){
+  h=S.filter(s=>!q||norm(s.name).includes(q)||String(s.n)===q).map(ixCard).join('');
+ }else{
+  h=bms.map((b,k)=>[b,k]).filter(x=>x[0].t==='a').map(([b,k])=>{const e=find(b.s,b.i);if(!e||(q&&!norm(e.s.name).includes(q)))return '';
+   return `<div class="card" data-p="${e.a.p}" data-s="${b.s}" data-i="${b.i}" data-hl="1"><span class="no">${b.i}</span><div><b>سورة ${e.s.name}</b><small>الآية ${b.i} • صفحة ${e.a.p}</small><small class="vt">${esc(e.a.t.split(' ').slice(0,7).join(' '))}</small></div><button class="del" data-del="${k}">حذف</button></div>`}).join('')
+   ||'<div class="empty">لا توجد مرجعيات. اضغط على آية ثم أيقونة المرجعية لحفظها</div>';
+ }
+ box.innerHTML=h||'<div class="msg">لا توجد نتائج</div>';
+ $('#ixBm').classList.toggle('on',ixMode==='b')}
 function openIdx(){
- clearSel();
- $('#ixl').innerHTML=S.map(s=>`<div class="card" data-p="${s.ayahs[0].p}" data-s="${s.n}" data-i="1"><span class="no">${s.n}</span><div><b>سورة ${s.name}</b><small class="cn">${cnt(s.ayahs.length)}</small></div></div>`).join('');
+ clearSel();ixMode='s';$('#ixq').value='';renderIx();
  $('#shade').style.display='block';$('#ixs').classList.add('on');
  const cur=$('#ixl .card[data-s="'+(PAGES[page]?PAGES[page][0].s.n:1)+'"]');if(cur)cur.scrollIntoView({block:'center'})}
-function closeIdx(){$('#ixs').classList.remove('on');$('#shade').style.display='none'}
+function closeIdx(){$('#ixs').classList.remove('on');$('#shade').style.display='none';$('#ixq').blur()}
 $('#bIdx').onclick=openIdx;$('#shade').onclick=closeIdx;$('#ixClose').onclick=closeIdx;
+$('#ixq').oninput=renderIx;
+$('#ixBm').onclick=()=>{ixMode=ixMode==='s'?'b':'s';renderIx()};
 $('#ixHome').onclick=()=>{closeIdx();history.length>1?history.back():showHome()};
-$('#ixl').onclick=e=>{const c=e.target.closest('.card');if(!c)return;closeIdx();openPage(+c.dataset.p,{s:+c.dataset.s,i:1},false)};
+$('#ixl').onclick=e=>{
+ const d=e.target.closest('[data-del]');if(d){bms.splice(+d.dataset.del,1);store.set('bms',bms);renderIx();refreshMarks();return}
+ const c=e.target.closest('.card');if(!c)return;closeIdx();
+ openPage(+c.dataset.p,{s:+c.dataset.s,i:+c.dataset.i},!!c.dataset.hl)};
 
 /* ---------- البدء ---------- */
 (async()=>{
