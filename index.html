@@ -7,6 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123653'/%3E%3Cpolygon points='32,8 38,26 56,32 38,38 32,56 26,38 8,32 26,26' fill='%23f2705a'/%3E%3C/svg%3E">
 <title>المصحف القرآني</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#123653"><link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -14,7 +15,7 @@
  --bg:#f6f1e4;--panel:#fffdf8;--ink:#16283a;--muted:#6a7b86;--accent:#123653;--gold:#d8b46a;--line:#e6dcc6;--mark:#ffe58a;--sel:#e3edf1;--selr:#cfe3ec;--hdr:#123653;--fs:24px;
  --star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23fff7ec' stroke='%23123653' stroke-width='1.8' stroke-linejoin='round'%3E%3Crect x='8' y='8' width='24' height='24'/%3E%3Crect x='8' y='8' width='24' height='24' transform='rotate(45 20 20)'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='10' fill='none' stroke='%23f2705a' stroke-width='1.6'/%3E%3C/svg%3E");
  --star2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23dfeef2' stroke='%233a8a99' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='8' y='8' width='24' height='24'/%3E%3Crect x='8' y='8' width='24' height='24' transform='rotate(45 20 20)'/%3E%3C/g%3E%3C/svg%3E")}
-:root[data-theme=dark]{--panel:#14293a;--ink:#e8eef2;--muted:#93a8b5;--accent:#6fb7c6;--gold:#e2c07a;--line:#25415a;--mark:#6b5a12;--sel:#1f3a50;--selr:#2c4c63;--hdr:#0c263b;
+:root[data-theme=dark]{--bg:#121816;--panel:#14293a;--ink:#e8eef2;--muted:#93a8b5;--accent:#6fb7c6;--gold:#e2c07a;--line:#25415a;--mark:#6b5a12;--sel:#1f3a50;--selr:#2c4c63;--hdr:#0c263b;
  --star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%230c263b' stroke='%23e2c07a' stroke-width='1.8' stroke-linejoin='round'%3E%3Crect x='8' y='8' width='24' height='24'/%3E%3Crect x='8' y='8' width='24' height='24' transform='rotate(45 20 20)'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='10' fill='none' stroke='%23f2705a' stroke-width='1.6'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{min-height:100%}
@@ -98,13 +99,14 @@ input,select{font:inherit}
 @media(min-width:700px){.card b{font-size:17px}.hs button,.seg button{font-size:16px}}
 
 /* ===== القراءة ===== */
-#rd{position:fixed;left:0;right:0;top:0;height:100vh;height:100dvh;display:none;flex-direction:column;background:var(--bg);z-index:5;padding-top:env(safe-area-inset-top)}
-#reader{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:pan-y;background:var(--bg)}
-.sheet{-webkit-touch-callout:none;position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;will-change:transform;background:var(--bg);overscroll-behavior:contain;-webkit-user-select:none;user-select:none;padding:8px 26px 24px}
+#rd{position:fixed;left:0;right:0;top:0;height:100vh;height:100dvh;display:none;flex-direction:column;background:var(--rbg,var(--bg));z-index:5;padding-top:env(safe-area-inset-top)}
+#reader{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:pan-y;background:var(--rbg,var(--bg))}
+.sheet{-webkit-touch-callout:none;position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;will-change:transform;background:var(--rbg,var(--bg));overscroll-behavior:contain;-webkit-user-select:none;user-select:none;padding:8px 26px 24px}
 .sheet .in{max-width:820px;margin:0 auto}
-.bn{position:relative;container-type:inline-size;display:flex;align-items:center;justify-content:center;aspect-ratio:1100/173;background:url(frame.png) center/100% 100% no-repeat;padding:0 24%;box-sizing:border-box;-webkit-user-select:none;user-select:none}
-.bn .bt{display:inline-block;white-space:nowrap;font-family:"Amiri Quran",serif;font-size:12.6cqw;line-height:1.2;color:#0b4560;padding-top:.4cqw}
+.bn{position:relative;aspect-ratio:1100/173;background:url(frame.png) center/100% 100% no-repeat;box-sizing:border-box;-webkit-user-select:none;user-select:none;overflow:hidden;container-type:inline-size}
+.bn .bt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font-family:"Amiri Quran",serif;font-size:7cqw;line-height:1;color:#0b4560}
 .stitle{width:min(100%,440px);margin:10px auto 2px}
+.in>.pg:empty+.stitle{margin-top:-8px}
 .stitleOLD{text-align:center;font-family:"Amiri Quran",serif;font-size:calc(var(--fs) + 2px);color:var(--navy);margin:12px 0 2px;padding:6px;border-block:2px solid var(--gold);background:linear-gradient(90deg,transparent,rgba(242,112,90,.1),transparent)}
 
 .bism{text-align:center;font-family:"Amiri Quran",serif;font-size:var(--fs);margin:8px 0 10px}
@@ -166,6 +168,29 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 .tg::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
 .tg.on{background:var(--coral)}
 .tg.on::after{inset-inline-start:25px}
+.scards{padding:14px 12px;display:flex;flex-direction:column;gap:10px}
+.scard{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);font:700 15px Cairo,sans-serif;text-align:start}
+.scard b{flex:1}.scard .chev{font-size:22px;color:var(--coral)}
+.sci{width:40px;height:40px;border-radius:12px;background:linear-gradient(180deg,#fd7c60,#fa6f50);color:#fff;display:grid;place-items:center;flex:none}
+.sci svg{width:22px;height:22px}
+.fsr{display:flex;align-items:center;gap:10px;margin-top:10px;direction:ltr}.fsr input{margin:0!important;flex:1}
+.fsr button,.dgs button,.rst,#dlg button{padding:8px 12px;border:0;border-radius:10px;background:linear-gradient(180deg,#fd7c60,#fa6f50);color:#fff;font:700 13px Cairo,sans-serif}
+.dgs{display:flex;gap:8px;margin-top:10px}.dgs button{flex:1;background:var(--line);color:var(--ink)}
+.dgs button.on{background:linear-gradient(180deg,#fd7c60,#fa6f50);color:#fff}
+.rst{width:100%;padding:11px}
+.rem{display:none;align-items:center;justify-content:space-between;margin-top:12px;gap:10px;font-size:14px}
+.rem.on{display:flex}.rem input{padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:600 15px Cairo,sans-serif}
+.hint{margin:8px 0 0;font-size:12px;color:var(--muted);line-height:1.7}.hint:empty{display:none}
+.about{padding:22px 18px 30px;text-align:center}
+.about .logo{width:76px;height:76px;margin:0 auto 6px;border-radius:20px;background:var(--navy);display:grid;place-items:center}.about .logo svg{width:50px;height:50px}
+.about h2{margin:6px 0 2px;font-size:26px}.slogan{margin:0 0 10px;font-family:"Amiri Quran",serif;font-size:20px;color:var(--coral)}
+.desc{margin:0 0 10px;font-weight:600}.about ul{list-style:none;padding:0;margin:0 auto 18px;max-width:420px;text-align:start}
+.about li{padding:9px 14px;margin-bottom:6px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:14px}
+.meta{max-width:420px;margin:22px auto 0;border-top:1px solid var(--line);padding-top:12px}
+.meta div{display:flex;justify-content:space-between;padding:6px 4px;font-size:14px}.meta span{color:var(--muted)}
+#dlg{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:20px}
+#dlg.on{display:flex}#dlg .box{background:var(--panel);color:var(--ink);border-radius:16px;padding:18px;max-width:320px;width:100%;text-align:center}
+#dlg p{margin:0 0 14px;font-weight:600;line-height:1.8}#dlg .box div{display:flex;gap:8px}#dlg button{flex:1}#dlg #dlgN{background:var(--line);color:var(--ink)}
 .jump{display:flex;gap:8px;margin-top:10px}
 .jump input{flex:1;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
 
@@ -224,18 +249,53 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
  <div class="pb" id="results"><div class="msg">اكتب ما تبحث عنه</div></div>
 </section>
 
-<!-- الإعدادات -->
+<!-- إعدادات المصحف -->
 <section class="panel" id="pSet">
- <div class="ph"><button class="ib" data-close>✕</button><span>الإعدادات</span></div>
+ <div class="ph"><button class="ib" data-close aria-label="إغلاق">✕</button><span>إعدادات المصحف</span></div>
+ <div class="pb"><div class="scards"><button class="scard" id="cLook"><span class="sci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.6 0-1.4-1.3-1.5-1.3-2.7 0-.9.7-1.6 1.7-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.8" r="1"/></svg></span><b>المظهر والألوان</b><span class="chev">‹</span></button><button class="scard" id="cShare"><span class="sci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7l7.4-4.4M8.3 13.3l7.4 4.4"/></svg></span><b>مشاركة التطبيق مع الآخرين</b><span class="chev">‹</span></button><button class="scard" id="cApp"><span class="sci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><b>إعدادات التطبيق</b><span class="chev">‹</span></button><button class="scard" id="cAbout"><span class="sci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.2"/></svg></span><b>حول التطبيق</b><span class="chev">‹</span></button></div></div>
+</section>
+<section class="panel" id="pLook">
+ <div class="ph"><button class="ib" data-back data-ic="back" aria-label="رجوع"></button><span>المظهر والألوان</span></div>
  <div class="pb">
-  <div class="set"><label>الوضع الليلي <button class="tg" id="tgDark"></button></label></div>
+  <div class="set"><label>الوضع الليلي <button class="tg" id="tgDark" aria-label="الوضع الليلي"></button></label></div>
+  <div class="set"><label>حجم الخط <span id="fsv"></span></label>
+   <div class="fsr"><button id="fsM" aria-label="تصغير">أ−</button><input type="range" id="fs" min="20" max="56" step="2"><button id="fsP" aria-label="تكبير">أ+</button></div></div>
+  <div class="set"><label>خلفية القراءة</label><div class="sw" id="sw"></div></div>
+  <div class="set"><label>التحكم في الإضاءة <span id="brs"></span></label><input type="range" dir="ltr" id="brr" min="20" max="100" step="1"></div>
+  <div class="set"><label>أرقام المصحف</label><div class="dgs"><button id="dgA">١٢٣ &nbsp;الأرقام العربية</button><button id="dgL">123 &nbsp;الأرقام اللاتينية</button></div></div>
+  <div class="set"><button class="rst" id="rstLook">استعادة الإعدادات الافتراضية</button></div>
+ </div>
+</section>
+<section class="panel" id="pApp">
+ <div class="ph"><button class="ib" data-back data-ic="back" aria-label="رجوع"></button><span>إعدادات التطبيق</span></div>
+ <div class="pb">
+  <div class="set"><label>الاهتزاز عند الضغط <button class="tg" id="tgVib" aria-label="الاهتزاز"></button></label></div>
+  <div class="set"><label>ذكرني بالقراءة <button class="tg" id="tgRem" aria-label="التذكير"></button></label>
+   <div class="rem" id="remBox"><span>وقت التذكير اليومي</span><input type="time" id="remT"></div>
+   <p class="hint" id="remNote"></p></div>
   <div class="set"><label>إبقاء الشاشة مضاءة <button class="tg" id="tgWake"></button></label></div>
-  <div class="set"><label>حجم الخط <span id="fsv"></span></label><input type="range" id="fs" min="20" max="56" step="2"></div>
-  <div class="set"><label>الإضاءة <span id="brs"></span></label><input type="range" id="brr" min="20" max="100" step="1"></div>
-  <div class="set"><label>لون خلفية القراءة</label><div class="sw" id="sw"></div></div>
   <div class="set"><label>الانتقال إلى صفحة</label><div class="jump"><input id="jp" type="number" min="1" max="604" inputmode="numeric" placeholder="1 – 604"><button id="jgo">اذهب</button></div></div>
  </div>
 </section>
+<section class="panel" id="pAbout">
+ <div class="ph"><button class="ib" data-back data-ic="back" aria-label="رجوع"></button><span>حول التطبيق</span></div>
+ <div class="pb"><div class="about">
+  <div class="logo"><svg viewBox="0 0 40 40"><polygon points="20,2 24,12 34,8 30,18 38,20 30,22 34,32 24,28 20,38 16,28 6,32 10,22 2,20 10,18 6,8 16,12" fill="#fa6f50"/><circle cx="20" cy="20" r="6" fill="#fdf6e8"/></svg></div>
+  <h2>المصحف</h2>
+  <p class="slogan">«حَسْبُنَا كِتَابُ اللَّهِ»</p>
+  <p class="desc">تطبيق مخصص لقراءة القرآن الكريم وتدبّره.</p>
+  <ul>
+   <li>لا يحتوي التطبيق على أي تفسير.</li>
+   <li>سهولة تصفح السور والآيات.</li>
+   <li>إمكانية تخصيص مظهر القراءة.</li>
+   <li>إمكانية تغيير حجم الخط وخلفية القراءة.</li>
+   <li>إمكانية حفظ الآيات في المرجعية.</li>
+   <li>سهولة الوصول إلى موضع القراءة الأخير.</li>
+  </ul>
+  <div class="meta"><div><span>اسم المطوّر</span><b>azo mister</b></div><div><span>رقم الإصدار</span><b>1.0.0</b></div><div><span>تاريخ الإصدار</span><b>2026-12-21</b></div></div>
+ </div></div>
+</section>
+<div id="dlg"><div class="box"><p id="dlgT"></p><div><button id="dlgY">استعادة</button><button id="dlgN">إلغاء</button></div></div></div>
 
 <div id="shade"></div>
 <div id="ixs"><div class="ixh"><input id="ixq" type="search" placeholder="بحث عن سورة" autocomplete="off"><button id="ixBm"><span data-ic="bm"></span>المرجعية</button><button id="ixHome"><span data-ic="home"></span>الرئيسية</button><button class="ixc" id="ixClose" aria-label="إغلاق">✕</button></div><div id="ixl"></div></div>
@@ -262,7 +322,9 @@ const API='https://api.alquran.cloud/v1/quran/quran-uthmani';
 const BISM='بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let S=[],FLAT=[],PAGES=[],JUZ=[],view='home',page=1,sel=[],busy=false;
-const st=Object.assign({fs:24,dark:false,bg:'#f6f1e4',bgd:'#121816',wake:false,br:1},store.get('st',{}));
+const st=Object.assign({fs:24,dark:false,bg:'#f6f1e4',bgd:'#121816',wake:false,br:1,vib:true,ar:false,rem:{on:false,time:'20:00',last:''}},store.get('st',{}));
+function vib(ms){if(st.vib&&navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}}
+const AR='٠١٢٣٤٥٦٧٨٩',dg=x=>String(x).replace(/[0-9]/g,d=>AR[d]),D=x=>st.ar?dg(x):String(x);
 if(!st.v){st.v=2;st.fs=24}
 let bms=store.get('bms',[]); // {t:'a',s,i} مرجعية آية | {t:'p',p} مرجعية صفحة
 const BGS=[{c:'#f6f1e4'},{c:'#ffffff'},{c:'#efe0c3'},{c:'#e3e8e4'},
@@ -352,7 +414,7 @@ const cnt=n=>n+(n>=3&&n<=10?' آيات':' آية');
 /* النسخ: كل آية يتبعها رقمها مرة واحدة، ثم اسم السورة مرة واحدة */
 function copyText(list){
  const g=[];list.forEach(e=>{let x=g[g.length-1];if(!x||x.s!==e.s){x={s:e.s,l:[]};g.push(x)}x.l.push(e)});
- return g.map(x=>x.l.map(e=>`${e.a.t} ﴿${e.a.i}﴾`).join(' ')+`\n[سورة ${x.s.name}]`).join('\n\n')}
+ return g.map(x=>x.l.map(e=>`${e.a.t} ﴿${D(e.a.i)}﴾`).join(' ')+`\n[سورة ${x.s.name}]`).join('\n\n')}
 function refreshMarks(){
  $$('.ay').forEach(el=>el.classList.toggle('bm',isBm('a',+el.dataset.s,+el.dataset.i)));
  }
@@ -408,9 +470,14 @@ function place(dx,anim){W=$('#reader').clientWidth||innerWidth;
 function fill(){
  sh.c.innerHTML=pageHTML(page);sh.n.innerHTML=page<604?pageHTML(page+1):'';sh.p.innerHTML=page>1?pageHTML(page-1):'';
  sh.c.scrollTop=sh.n.scrollTop=sh.p.scrollTop=0;place(0,false);refreshMarks();fitAll()}
-function fitBn(el){const t=el.querySelector('.bt');if(!t)return;t.style.fontSize='';
- let fs=parseFloat(getComputedStyle(t).fontSize),max=el.clientWidth*.52;if(!max)return;
- while(t.offsetWidth>max&&fs>7){fs-=.5;t.style.fontSize=fs+'px'}}
+const _cv=document.createElement('canvas').getContext('2d');
+function fitBn(el){const t=el.querySelector('.bt');if(!t)return;const W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;
+ const fam=getComputedStyle(t).fontFamily,txt=t.textContent;let fs=W*.12,m;
+ for(;fs>7;fs-=.5){_cv.font=fs+'px '+fam;m=_cv.measureText(txt);if(m.width<=W*.5&&(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent)<=H*.5)break}
+ t.style.fontSize=fs+'px';
+ if(m&&m.fontBoundingBoxAscent!=null){const fa=m.fontBoundingBoxAscent,fd=m.fontBoundingBoxDescent,base=(fs-(fa+fd))/2+fa,
+  want=H/2+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2;
+  t.style.transform='translateX(-50%)';t.style.top=(want-base)+'px'}}
 function fitAll(){$$('.bn').forEach(fitBn)}
 addEventListener('resize',()=>setTimeout(fitAll,50));
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
@@ -502,10 +569,13 @@ function applySettings(){
  const r=document.documentElement;
  r.dataset.theme=st.dark?'dark':'light';
  r.style.setProperty('--fs',st.fs+'px');
- r.style.setProperty('--bg',st.dark?st.bgd:st.bg);
+ r.style.setProperty('--rbg',st.dark?st.bgd:st.bg);
+ r.style.setProperty('--bg',st.dark?'#121816':'#f6f1e4');
  $('#tgDark').classList.toggle('on',st.dark);$('#tgWake').classList.toggle('on',st.wake);
  $('#fs').value=st.fs;$('#fsv').textContent=st.fs;
- $('#sw').innerHTML=BGS.map(o=>{const on=o.d?(st.dark&&st.bgd===o.c):(!st.dark&&st.bg===o.c);return `<i data-c="${o.c}" ${o.d?'data-d="1"':''} style="background:${o.c}" class="${on?'on':''}"></i>`}).join('');
+ $('#tgVib').classList.toggle('on',!!st.vib);$('#tgRem').classList.toggle('on',!!st.rem.on);$('#remBox').classList.toggle('on',!!st.rem.on);$('#remT').value=st.rem.time;
+ $('#dgA').classList.toggle('on',!!st.ar);$('#dgL').classList.toggle('on',!st.ar);applyDigits();
+ $('#sw').innerHTML=BGS.filter(o=>!!o.d===st.dark).map(o=>{const on=o.d?(st.dark&&st.bgd===o.c):(!st.dark&&st.bg===o.c);return `<i data-c="${o.c}" ${o.d?'data-d="1"':''} style="background:${o.c}" class="${on?'on':''}"></i>`}).join('');
  applyBr();store.set('st',st);wake()}
 function setBr(v){st.br=Math.round(Math.min(1,Math.max(0.2,v))*100)/100;applyBr();store.set('st',st)}
 let lock=null;
@@ -515,7 +585,61 @@ $('#tgDark').onclick=()=>{st.dark=!st.dark;applySettings()};
 $('#tgWake').onclick=()=>{st.wake=!st.wake;applySettings()};
 $('#fs').oninput=e=>{st.fs=+e.target.value;applySettings()};
 $('#brr').oninput=e=>setBr(+e.target.value/100);
-$('#sw').onclick=e=>{const i=e.target.closest('i');if(!i)return;if(i.dataset.d){st.dark=true;st.bgd=i.dataset.c}else{st.dark=false;st.bg=i.dataset.c}applySettings()};
+$('#sw').onclick=e=>{const i=e.target.closest('i');if(!i)return;if(i.dataset.d)st.bgd=i.dataset.c;else st.bg=i.dataset.c;applySettings()};
+/* ---- التنقل بين صفحات الإعدادات ---- */
+$('#cLook').onclick=()=>openPanel('#pLook');$('#cApp').onclick=()=>openPanel('#pApp');$('#cAbout').onclick=()=>openPanel('#pAbout');
+$$('[data-back]').forEach(b=>b.onclick=()=>openPanel('#pSet'));
+const SHARE_URL='https://azomelik25-dot.github.io/almushaf/';
+$('#cShare').onclick=async()=>{
+ try{if(navigator.share){await navigator.share({title:'المصحف',text:'المصحف',url:SHARE_URL});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(SHARE_URL);toast('تم نسخ رابط التطبيق')}catch(e){toast(SHARE_URL)}};
+$('#fsM').onclick=()=>{st.fs=Math.max(20,st.fs-2);applySettings()};
+$('#fsP').onclick=()=>{st.fs=Math.min(56,st.fs+2);applySettings()};
+$('#dgA').onclick=()=>{st.ar=true;applySettings()};$('#dgL').onclick=()=>{st.ar=false;applySettings()};
+function ask(t,fn){$('#dlgT').textContent=t;$('#dlg').classList.add('on');$('#dlgY').onclick=()=>{$('#dlg').classList.remove('on');fn()};$('#dlgN').onclick=()=>$('#dlg').classList.remove('on')}
+$('#rstLook').onclick=()=>ask('هل تريد استعادة إعدادات المظهر والألوان إلى قيمها الافتراضية؟',()=>{Object.assign(st,{dark:false,fs:24,bg:'#f6f1e4',bgd:'#121816',br:1,ar:false});applySettings();toast('تمت استعادة الإعدادات الافتراضية')});
+$('#tgVib').onclick=()=>{st.vib=!st.vib;applySettings();vib(15)};
+/* ---- الأرقام: تحويل عرض الأرقام فقط دون المساس بالبيانات ---- */
+const _orig=new WeakMap();let _ar=false,_obs=null;
+function _skip(n){const p=n.parentNode;return !p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)}
+function _conv(n){if(_skip(n))return;const v=n.nodeValue;
+ if(st.ar){const o=_orig.get(n);if(o!==undefined&&dg(o)===v)return;if(/[0-9]/.test(v)){_orig.set(n,v);n.nodeValue=dg(v)}else _orig.delete(n)}}
+function _walk(root,fn){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())fn(n)}
+function applyDigits(){
+ if(!_obs){_obs=new MutationObserver(ms=>{if(!st.ar)return;_obs.disconnect();ms.forEach(m=>{if(m.type==='characterData')_conv(m.target);else m.addedNodes.forEach(a=>{if(a.nodeType===3)_conv(a);else if(a.nodeType===1)_walk(a,_conv)})});_obs.observe(document.body,{childList:true,subtree:true,characterData:true})})}
+ _obs.disconnect();
+ if(st.ar)_walk(document.body,_conv);else if(_ar)_walk(document.body,n=>{const o=_orig.get(n);if(o!==undefined){n.nodeValue=o;_orig.delete(n)}});
+ _ar=st.ar;_obs.observe(document.body,{childList:true,subtree:true,characterData:true})}
+/* ---- الاهتزاز عند الضغط ---- */
+document.addEventListener('click',e=>{if(e.target.closest('button,.card,.ay,.w,[data-x],.sw i,a,#shade,.seg *,.scard'))vib(10)},true);
+/* ---- التذكير اليومي ---- */
+let swReg=null;
+async function syncReminder(fromUser){
+ const cfg={on:!!st.rem.on,time:st.rem.time,last:st.rem.last||''};
+ try{
+  if(!('serviceWorker' in navigator))throw 0;
+  if(!swReg)swReg=await navigator.serviceWorker.register('sw.js');
+  await navigator.serviceWorker.ready;
+  const c=await caches.open('cfg');
+  const old=await c.match('cfg');if(old){try{const o=await old.json();if(o.last&&!fromUser)cfg.last=o.last}catch(e){}}
+  if(fromUser)cfg.last='';
+  await c.put('cfg',new Response(JSON.stringify(cfg)));
+  if(swReg.periodicSync){try{cfg.on?await swReg.periodicSync.register('reminder',{minInterval:3600000}):await swReg.periodicSync.unregister('reminder')}catch(e){}}
+  if(!cfg.on){(await swReg.getNotifications()).forEach(n=>n.close())}
+  else if(swReg.active)swReg.active.postMessage('check');
+ }catch(e){}}
+$('#tgRem').onclick=async()=>{
+ if(!st.rem.on){
+  if(!('Notification' in window)){toast('المتصفح لا يدعم الإشعارات');return}
+  let p=Notification.permission;if(p==='default')p=await Notification.requestPermission();
+  if(p!=='granted'){toast('يلزم السماح بالإشعارات من إعدادات المتصفح');return}
+  st.rem.on=true;$('#remNote').textContent='سيصلك إشعار يوميًا في الوقت المحدد. للتذكير بعد إغلاق التطبيق ثبّته على الشاشة الرئيسية.'
+ }else{st.rem.on=false;$('#remNote').textContent=''}
+ applySettings();syncReminder(true)};
+$('#remT').onchange=e=>{st.rem.time=e.target.value||'20:00';applySettings();syncReminder(true)};
+setInterval(()=>{if(st.rem.on&&swReg&&swReg.active)swReg.active.postMessage('check')},30000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&st.rem.on&&swReg&&swReg.active)swReg.active.postMessage('check')});
+if(st.rem.on&&'Notification' in window&&Notification.permission==='granted')syncReminder(false);
 $('#jgo').onclick=()=>{const v=+$('#jp').value;v>=1&&v<=604&&PAGES[v]?openPage(v):toast('أدخل رقماً من 1 إلى 604')};
 
 /* ---------- القائمة المنبثقة عند الضغط على آية ---------- */
@@ -539,7 +663,7 @@ function toggleAy(ay,x,y){
  const cancel=()=>{clearTimeout(tm);tm=0};
  rd.addEventListener('pointerdown',e=>{cancel();if(busy)return;const ay=e.target.closest('.ay');if(!ay||!sh.c.contains(ay))return;
   tgt=ay;sx=e.clientX;sy=e.clientY;
-  tm=setTimeout(()=>{tm=0;rd._lp=Date.now();if(navigator.vibrate)try{navigator.vibrate(15)}catch(_){}toggleAy(tgt,sx,sy)},450)});
+  tm=setTimeout(()=>{tm=0;rd._lp=Date.now();vib(15);toggleAy(tgt,sx,sy)},450)});
  rd.addEventListener('pointermove',e=>{if(tm&&Math.hypot(e.clientX-sx,e.clientY-sy)>10)cancel()});
  ['pointerup','pointercancel'].forEach(t=>rd.addEventListener(t,cancel));
  rd.addEventListener('scroll',cancel,true);
