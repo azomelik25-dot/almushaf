@@ -106,9 +106,13 @@ input,select{font:inherit}
 #reader{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:pan-y;background:var(--rbg,var(--bg))}
 .sheet{-webkit-touch-callout:none;position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;will-change:transform;background:var(--rbg,var(--bg));overscroll-behavior:contain;-webkit-user-select:none;user-select:none;padding:8px 26px 24px}
 .sheet .in{max-width:820px;margin:0 auto}
-.bn{position:relative;aspect-ratio:1100/173;background:url(frame.png) center/100% 100% no-repeat;box-sizing:border-box;-webkit-user-select:none;user-select:none;overflow:hidden;container-type:inline-size}
+.bn{position:relative;aspect-ratio:1100/148;background:url(frame.png) center/100% 100% no-repeat;box-sizing:border-box;-webkit-user-select:none;user-select:none;overflow:hidden;container-type:inline-size}
 .bn .bt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font-family:"Amiri Quran",serif;font-size:7cqw;line-height:1;color:#0b4560}
-.stitle{width:min(100%,440px);margin:10px auto 2px}
+.stitle{width:min(100%,420px);margin:10px auto 2px}
+.stitle.tt{margin-top:6px;margin-bottom:0}
+.bism.tt{margin:3px 0 0;line-height:1.7}
+.stitle.tt+.pg.tt,.bism.tt+.pg.tt{margin-top:-.5em}
+.tight .pg{word-spacing:-.14em}.tight .num{margin:0 2px}
 .in>.pg:empty+.stitle{margin-top:-8px}
 .stitleOLD{text-align:center;font-family:"Amiri Quran",serif;font-size:calc(var(--fs) + 2px);color:var(--navy);margin:12px 0 2px;padding:6px;border-block:2px solid var(--gold);background:linear-gradient(90deg,transparent,rgba(242,112,90,.1),transparent)}
 
@@ -549,9 +553,9 @@ $('#idxlist').onclick=onCard;$('#cont').onclick=onCard;
 
 /* ---------- القراءة بالصفحات ---------- */
 function pageHTML(p){
- const list=PAGES[p];if(!list)return '';let h='<div class="in"><div class="pg">';
+ const list=PAGES[p];if(!list)return '';const tight=p!==S[0].ayahs[0].p&&p!==S[1].ayahs[0].p;let h=`<div class="in${tight?' tight':''}"><div class="pg">`;
  list.forEach(({s,a})=>{
-  if(a.i===1){h+='</div>';h+=`<div class="stitle bn" data-st="${s.n}"><span class="bt">${sname(s)}</span></div>`;if(s.n!==1&&s.n!==9)h+=`<div class="bism">${BISM}</div>`;h+='<div class="pg">'}
+  if(a.i===1){h+='</div>';const tt=s.n>2?' tt':'';h+=`<div class="stitle bn${tt}" data-st="${s.n}"><span class="bt">${sname(s)}</span></div>`;if(s.n!==1&&s.n!==9)h+=`<div class="bism${tt}">${BISM}</div>`;h+=`<div class="pg${tt}">`}
   const w=a.t.split(' ').map(x=>`<span class="w">${esc(x)}</span>`).join(' ');
   h+=`<span class="ay" data-s="${s.n}" data-i="${a.i}">${w}<span class="num">${a.i}</span></span> `});
  return h+'</div></div>'}
@@ -564,8 +568,8 @@ function fill(){
  sh.c.scrollTop=sh.n.scrollTop=sh.p.scrollTop=0;place(0,false);refreshMarks();fitAll()}
 const _cv=document.createElement('canvas').getContext('2d');
 function fitBn(el){const t=el.querySelector('.bt');if(!t)return;const W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;
- const fam=getComputedStyle(t).fontFamily,txt=t.textContent;let fs=W*.12,m;
- for(;fs>7;fs-=.5){_cv.font=fs+'px '+fam;m=_cv.measureText(txt);if(m.width<=W*.5&&(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent)<=H*.5)break}
+ const fam=getComputedStyle(t).fontFamily,txt=t.textContent;let fs=W*.14,m;
+ for(;fs>7;fs-=.5){_cv.font=fs+'px '+fam;m=_cv.measureText(txt);if(m.width<=W*.5&&(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent)<=H*.56)break}
  t.style.fontSize=fs+'px';
  if(m&&m.fontBoundingBoxAscent!=null){const fa=m.fontBoundingBoxAscent,fd=m.fontBoundingBoxDescent,base=(fs-(fa+fd))/2+fa,
   want=H/2+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2;
