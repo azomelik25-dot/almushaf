@@ -189,6 +189,14 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 .nos .about h2{font-size:22px;margin:2px 0}.nos .slogan{font-size:18px;margin:0 0 4px}.nos .desc{margin:0 0 4px;font-size:14px}
 .nos .about ul{margin:0 auto 6px}.nos .about li{padding:5px 12px;margin-bottom:4px;font-size:13px}
 .nos .meta{margin:6px auto 0;padding-top:6px}.nos .meta div{padding:4px}
+.step{display:flex;align-items:center;gap:6px;background:#f7f1e0;border-radius:22px;padding:3px;box-shadow:inset 0 0 0 1px #e8dec4}
+.step button{width:32px;height:32px;border-radius:50%;border:0;padding:0;background:linear-gradient(180deg,#fd7c60,#fa6f50);color:#fff;font:800 20px/1 Cairo,sans-serif;box-shadow:0 2px 6px rgba(250,111,80,.4)}
+.step b{min-width:32px;text-align:center;font:800 16px Cairo,sans-serif;color:#123241}
+.n123{font:800 12px Cairo,sans-serif;letter-spacing:-.5px}
+.acard .dgs{width:100%;margin-top:0}.acard .dgs button{font-size:12.5px;padding:7px 8px}
+.in.img{padding:0;margin:-8px -26px -24px;max-width:none}.in.img img{display:block;width:100%;max-width:820px;margin:0 auto;height:auto;-webkit-user-drag:none;pointer-events:none}
+.in.img .ier{padding:30px 20px;text-align:center;color:var(--muted);font-size:14px}
+:root[data-theme=dark] .in.img img{filter:invert(1) hue-rotate(180deg)}
 .acards{padding:12px;display:flex;flex-direction:column;gap:10px}
 .acard{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:0 2px 8px rgba(20,40,60,.06)}
 .acard .sci{width:34px;height:34px;border-radius:11px}.acard .sci svg{width:19px;height:19px}
@@ -336,11 +344,9 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
  <div class="ph"><button class="ib" data-back data-ic="back" aria-label="رجوع"></button><span>المظهر والألوان</span></div>
  <div class="pb">
   <div class="set"><label>الوضع الليلي <button class="tg" id="tgDark" aria-label="الوضع الليلي"></button></label></div>
-  <div class="set"><label>حجم الخط <span id="fsv"></span></label>
-   <div class="fsr"><button id="fsM" aria-label="تصغير">−</button><div class="fsval" id="fsv2"></div><button id="fsP" aria-label="تكبير">+</button></div></div>
   <div class="set"><label>خلفية القراءة</label><div class="sw" id="sw"></div></div>
   <div class="set"><label>التحكم في الإضاءة <span id="brs"></span></label><input type="range" dir="ltr" id="brr" min="20" max="100" step="1"></div>
-  <div class="set"><label>أرقام المصحف</label><div class="dgs"><button id="dgA">١٢٣ &nbsp;الأرقام العربية</button><button id="dgL">123 &nbsp;الأرقام اللاتينية</button></div></div>
+  <div class="set"><label>طريقة عرض القراءة</label><div class="dgs"><button id="vwT">القراءة الكتابية</button><button id="vwI">صورة</button></div></div>
   <div class="set"><button class="rst" id="rstLook">استعادة الإعدادات الافتراضية</button></div>
  </div>
 </section>
@@ -350,6 +356,8 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
   <div class="acard"><span class="sci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M8 4h8a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M3 9v6M21 9v6"/></svg></span><div class="atx"><b>الاهتزاز عند الضغط</b><small>اهتزاز خفيف عند لمس الأزرار والآيات</small></div><button class="tg" id="tgVib" aria-label="الاهتزاز"></button></div>
   <div class="acard"><span class="sci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/></svg></span><div class="atx"><b>ذكرني بالقراءة</b><small>إشعار يومي في الوقت الذي تحدده</small></div><button class="tg" id="tgRem" aria-label="التذكير"></button>
    <div class="rem" id="remBox"><span>وقت التذكير اليومي</span><input type="time" id="remT"></div><p class="hint" id="remNote"></p></div>
+  <div class="acard"><span class="sci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l5-14 5 14M6 14h6M16 19l3-8 3 8M17 16h4"/></svg></span><div class="atx"><b>حجم الخط</b><small>يؤثر على الآيات وأرقامها فقط</small></div><div class="step"><button id="fsM" aria-label="تصغير">−</button><b id="fsv2"></b><button id="fsP" aria-label="تكبير">+</button></div><span id="fsv" hidden></span></div>
+  <div class="acard"><span class="sci"><b class="n123">123</b></span><div class="atx"><b>أرقام المصحف</b><small>الأرقام العربية أو اللاتينية</small></div><div class="dgs"><button id="dgA">١٢٣ &nbsp;الأرقام العربية</button><button id="dgL">123 &nbsp;الأرقام اللاتينية</button></div></div>
  </div></div>
 </section>
 <section class="panel nos" id="pAbout">
@@ -410,7 +418,7 @@ const API='https://api.alquran.cloud/v1/quran/quran-uthmani';
 const BISM='بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let S=[],FLAT=[],PAGES=[],JUZ=[],view='home',page=1,sel=[],busy=false;
-const st=Object.assign({fs:24,dark:false,bg:'#ffffff',bgd:'#121816',wake:false,br:1,vib:true,ar:false,rem:{on:false,time:'20:00',last:''}},store.get('st',{}));
+const st=Object.assign({fs:24,dark:false,bg:'#ffffff',bgd:'#121816',wake:false,br:1,vib:true,ar:false,vm:'t',rem:{on:false,time:'20:00',last:''}},store.get('st',{}));
 function vib(ms){if(st.vib&&navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}}
 const AR='٠١٢٣٤٥٦٧٨٩',dg=x=>String(x).replace(/[0-9]/g,d=>AR[d]),D=x=>st.ar?dg(x):String(x);
 if(!st.v){st.v=2;st.fs=24}
@@ -553,7 +561,8 @@ $('#idxlist').onclick=onCard;$('#cont').onclick=onCard;
 
 /* ---------- القراءة بالصفحات ---------- */
 function pageHTML(p){
- const list=PAGES[p];if(!list)return '';const tight=p!==S[0].ayahs[0].p&&p!==S[1].ayahs[0].p;let h=`<div class="in${tight?' tight':''}"><div class="pg">`;
+ const list=PAGES[p];if(!list)return '';
+ if(st.vm==='i')return `<div class="in img"><img src="https://raw.githubusercontent.com/GovarJabbar/Quran-PNG/master/${String(p).padStart(3,'0')}.png" alt="صفحة ${p}" decoding="async" onerror="this.outerHTML='<div class=ier>تعذّر تحميل صورة الصفحة. تأكد من الاتصال بالإنترنت أو عُد إلى القراءة الكتابية.</div>'"></div>`;const tight=p!==S[0].ayahs[0].p&&p!==S[1].ayahs[0].p;let h=`<div class="in${tight?' tight':''}"><div class="pg">`;
  list.forEach(({s,a})=>{
   if(a.i===1){h+='</div>';const tt=s.n>2?' tt':'';h+=`<div class="stitle bn${tt}" data-st="${s.n}"><span class="bt">${sname(s)}</span></div>`;if(s.n!==1&&s.n!==9)h+=`<div class="bism${tt}">${BISM}</div>`;h+=`<div class="pg${tt}">`}
   const w=a.t.split(' ').map(x=>`<span class="w">${esc(x)}</span>`).join(' ');
@@ -663,6 +672,7 @@ $('#bImgSearch').onclick=()=>{const q=$('#q').value.trim();q?window.open('https:
 function layoutPst(){const p=$('#pop');if(!p.classList.contains('st'))return;p.style.bottom=Math.max(8,innerHeight-$('#foot').getBoundingClientRect().top+10)+'px'}
 addEventListener('resize',layoutPst);
 function applyBr(){$('#dim').style.opacity=String(+(1-st.br).toFixed(2));$('#brv').textContent=Math.round(st.br*100)+'%';$('#brf').style.left='calc(15px + (100% - 30px) * '+((1-st.br)/.8).toFixed(3)+')';$('#brs').textContent=Math.round(st.br*100)+'%';$('#brr').value=Math.round(st.br*100)}
+let _vm=null;
 function applySettings(){
  const r=document.documentElement;
  r.dataset.theme=st.dark?'dark':'light';
@@ -672,9 +682,11 @@ function applySettings(){
  $('#tgDark').classList.toggle('on',st.dark);
  $('#fsv2').textContent=st.fs;$('#fsv').textContent=st.fs;
  $('#tgVib').classList.toggle('on',!!st.vib);$('#tgRem').classList.toggle('on',!!st.rem.on);$('#remBox').classList.toggle('on',!!st.rem.on);$('#remT').value=st.rem.time;
+ $('#vwT').classList.toggle('on',st.vm!=='i');$('#vwI').classList.toggle('on',st.vm==='i');
  $('#dgA').classList.toggle('on',!!st.ar);$('#dgL').classList.toggle('on',!st.ar);applyDigits();
  $('#sw').innerHTML=BGS.filter(o=>!!o.d===st.dark).map(o=>{const on=o.d?(st.dark&&st.bgd===o.c):(!st.dark&&st.bg===o.c);return `<i data-c="${o.c}" ${o.d?'data-d="1"':''} style="background:${o.c}" class="${on?'on':''}"></i>`}).join('');
- applyBr();store.set('st',st);renderPst()}
+ applyBr();store.set('st',st);renderPst();
+ if(_vm!==null&&_vm!==st.vm&&PAGES&&PAGES.length){_vm=st.vm;try{fill()}catch(e){}}_vm=st.vm}
 function setBr(v){st.br=Math.round(Math.min(1,Math.max(0.2,v))*100)/100;applyBr();store.set('st',st)}
 let lock=null;
 async function wake(){try{if(st.wake&&'wakeLock' in navigator){lock=await navigator.wakeLock.request('screen')}else if(lock){await lock.release();lock=null}}catch(e){}}
@@ -692,9 +704,10 @@ $('#cShare').onclick=async()=>{
  try{await navigator.clipboard.writeText(SHARE_URL);toast('تم نسخ رابط التطبيق')}catch(e){toast(SHARE_URL)}};
 $('#fsM').onclick=()=>{st.fs=Math.max(12,st.fs-1);applySettings()};
 $('#fsP').onclick=()=>{st.fs=Math.min(56,st.fs+1);applySettings()};
+$('#vwT').onclick=()=>{st.vm='t';applySettings()};$('#vwI').onclick=()=>{st.vm='i';applySettings()};
 $('#dgA').onclick=()=>{st.ar=true;applySettings()};$('#dgL').onclick=()=>{st.ar=false;applySettings()};
 function ask(t,fn){$('#dlgT').textContent=t;$('#dlg').classList.add('on');$('#dlgY').onclick=()=>{$('#dlg').classList.remove('on');fn()};$('#dlgN').onclick=()=>$('#dlg').classList.remove('on')}
-function doReset(){ask('هل تريد استعادة إعدادات المظهر والألوان إلى قيمها الافتراضية؟',()=>{Object.assign(st,{dark:false,fs:24,bg:'#ffffff',bgd:'#121816',br:1,ar:false});applySettings();toast('تمت استعادة الإعدادات الافتراضية')})}
+function doReset(){ask('هل تريد استعادة إعدادات المظهر والألوان إلى قيمها الافتراضية؟',()=>{Object.assign(st,{dark:false,fs:24,bg:'#ffffff',bgd:'#121816',br:1,ar:false,vm:'t'});applySettings();toast('تمت استعادة الإعدادات الافتراضية')})}
 $('#rstLook').onclick=doReset;
 $('#tgVib').onclick=()=>{st.vib=!st.vib;applySettings();vib(15)};
 /* ---- الأرقام: تحويل عرض الأرقام فقط دون المساس بالبيانات ---- */
