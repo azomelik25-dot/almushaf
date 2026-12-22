@@ -194,10 +194,9 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 .step b{min-width:32px;text-align:center;font:800 16px Cairo,sans-serif;color:#123241}
 .n123{font:800 12px Cairo,sans-serif;letter-spacing:-.5px}
 .acard .dgs{width:100%;margin-top:0}.acard .dgs button{font-size:12.5px;padding:7px 8px}
-.in.mp{border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:3px;border-radius:6px;padding:8px 12px 10px;margin-top:6px;margin-bottom:6px;background:linear-gradient(180deg,rgba(216,180,106,.07),transparent 30%,transparent 70%,rgba(216,180,106,.07))}
-.in.mp .pg{text-align:justify;text-justify:inter-word;line-height:2.1}
-.in.mp .stitle{margin-top:2px}
-.in.mp>.pg:empty+.stitle{margin-top:0}
+.in.img{padding:0;margin:-8px -26px -24px;max-width:none}.in.img img{display:block;width:100%;max-width:820px;margin:0 auto;height:auto;-webkit-user-drag:none;pointer-events:none}
+.in.img .ier{padding:30px 20px;text-align:center;color:var(--muted);font-size:14px}
+:root[data-theme=dark] .in.img img{filter:invert(1) hue-rotate(180deg)}
 .acards{padding:12px;display:flex;flex-direction:column;gap:10px}
 .acard{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:0 2px 8px rgba(20,40,60,.06)}
 .acard .sci{width:34px;height:34px;border-radius:11px}.acard .sci svg{width:19px;height:19px}
@@ -347,7 +346,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
   <div class="set"><label>الوضع الليلي <button class="tg" id="tgDark" aria-label="الوضع الليلي"></button></label></div>
   <div class="set"><label>خلفية القراءة</label><div class="sw" id="sw"></div></div>
   <div class="set"><label>التحكم في الإضاءة <span id="brs"></span></label><input type="range" dir="ltr" id="brr" min="20" max="100" step="1"></div>
-  <div class="set"><label>طريقة عرض القراءة</label><div class="dgs"><button id="vwT">القراءة الكتابية</button><button id="vwI">صورة (صفحة المصحف)</button></div></div>
+  <div class="set"><label>طريقة عرض القراءة</label><div class="dgs"><button id="vwT">القراءة الكتابية</button><button id="vwI">صورة</button></div></div>
   <div class="set"><button class="rst" id="rstLook">استعادة الإعدادات الافتراضية</button></div>
  </div>
 </section>
@@ -562,7 +561,8 @@ $('#idxlist').onclick=onCard;$('#cont').onclick=onCard;
 
 /* ---------- القراءة بالصفحات ---------- */
 function pageHTML(p){
- const list=PAGES[p];if(!list)return '';const tight=p!==S[0].ayahs[0].p&&p!==S[1].ayahs[0].p;let h=`<div class="in${tight?' tight':''}${st.vm==='i'?' mp':''}"><div class="pg">`;
+ const list=PAGES[p];if(!list)return '';
+ if(st.vm==='i')return `<div class="in img"><img src="https://raw.githubusercontent.com/GovarJabbar/Quran-PNG/master/${String(p).padStart(3,'0')}.png" alt="صفحة ${p}" decoding="async" onerror="this.outerHTML='<div class=ier>تعذّر تحميل صورة الصفحة. تأكد من الاتصال بالإنترنت أو عُد إلى القراءة الكتابية.</div>'"></div>`;const tight=p!==S[0].ayahs[0].p&&p!==S[1].ayahs[0].p;let h=`<div class="in${tight?' tight':''}"><div class="pg">`;
  list.forEach(({s,a})=>{
   if(a.i===1){h+='</div>';const tt=s.n>2?' tt':'';h+=`<div class="stitle bn${tt}" data-st="${s.n}"><span class="bt">${sname(s)}</span></div>`;if(s.n!==1&&s.n!==9)h+=`<div class="bism${tt}">${BISM}</div>`;h+=`<div class="pg${tt}">`}
   const w=a.t.split(' ').map(x=>`<span class="w">${esc(x)}</span>`).join(' ');
