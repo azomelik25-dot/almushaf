@@ -13,3 +13,9 @@ async function check(){
 self.addEventListener('periodicsync',e=>{if(e.tag==='reminder')e.waitUntil(check())});
 self.addEventListener('message',e=>{if(e.data==='check')e.waitUntil(check())});
 self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.matchAll({type:'window'}).then(l=>l.length?l[0].focus():clients.openWindow('./')))});
+/* تخزين صفحات وضع الصورة عند أول تحميلها لتفتح أسرع وبلا اتصال */
+self.addEventListener('fetch',e=>{
+ const u=new URL(e.request.url);
+ if(u.origin!==location.origin||!/\/pg\/\d{3}\.(webp|json)$/.test(u.pathname))return;
+ e.respondWith(caches.open('pg1').then(async c=>{const m=await c.match(e.request);if(m)return m;
+  const r=await fetch(e.request);if(r.ok)c.put(e.request,r.clone());return r}))});
