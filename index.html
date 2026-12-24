@@ -194,16 +194,17 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 .step b{min-width:32px;text-align:center;font:800 16px Cairo,sans-serif;color:#123241}
 .n123{font:800 12px Cairo,sans-serif;letter-spacing:-.5px}
 .acard .dgs{width:100%;margin-top:0}.acard .dgs button{font-size:12.5px;padding:7px 8px}
-.sheet:has(.imgp){padding-left:8px;padding-right:8px;overflow-x:auto;touch-action:pan-x pan-y}
-.in.imgp{position:relative;width:calc(100%*var(--z,1));max-width:none;aspect-ratio:1352/3270;margin:0 auto;container-type:inline-size;flex:none}
+.sheet:has(.imgp){padding-left:8px;padding-right:8px}
+.sheet:has(.imgp.zm){overflow-x:auto;touch-action:pan-x pan-y}
+.in.imgp{position:relative;width:calc(100%*var(--z,1));max-width:none;margin:0 auto;container-type:inline-size;flex:none}
 .sheet .in.imgp{max-width:none}
-.imgp>img{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-user-drag:none;pointer-events:none;user-select:none}
-:root[data-theme=dark] .imgp>img{filter:invert(1)}
+.imgp .ln{position:absolute;left:0;right:0;background-size:100% auto;background-repeat:no-repeat;background-position:0 calc(var(--sy)*-.073964cqw);pointer-events:none}
+:root[data-theme=dark] .imgp .ln{filter:invert(1)}
 .imgp .ov{position:absolute;inset:0}
 .imgp .ov .ay{position:absolute;border-radius:5px}
 .imgp .ov .ay.sel,.imgp .ov .ay.hl{opacity:.5}
 .imgp .ov .ay.bm{box-shadow:inset 0 -3px 0 var(--coral)}
-.imgp .imgbn{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);width:88%;margin:0}
+.imgp .imgbn{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);width:80%;margin:0}
 .imgp .num{position:absolute;transform:translate(-50%,-50%);width:calc(var(--nw)*1cqw);height:calc(var(--nw)*1cqw);margin:0;pointer-events:none;font:700 calc(var(--nw)*.4cqw)/1 Cairo,sans-serif}
 .acards{padding:12px;display:flex;flex-direction:column;gap:10px}
 .acard{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:0 2px 8px rgba(20,40,60,.06)}
@@ -570,7 +571,7 @@ $('#idxlist').onclick=onCard;$('#cont').onclick=onCard;
 /* ---------- القراءة بالصفحات ---------- */
 function pageHTML(p){
  const list=PAGES[p];if(!list)return '';
- if(st.vm==='i')return `<div class="in imgp" data-p="${p}" style="--z:${(st.fs/24).toFixed(3)}"><img src="pg/${String(p).padStart(3,'0')}.webp" alt="صفحة ${p}" decoding="async" draggable="false"><div class="ov"></div></div>`;
+ if(st.vm==='i')return imgPage(p);
  const tight=p!==S[0].ayahs[0].p&&p!==S[1].ayahs[0].p;let h=`<div class="in${tight?' tight':''}"><div class="pg">`;
  list.forEach(({s,a})=>{
   if(a.i===1){h+='</div>';const tt=s.n>2?' tt':'';h+=`<div class="stitle bn${tt}" data-st="${s.n}"><span class="bt">${sname(s)}</span></div>`;if(s.n!==1&&s.n!==9)h+=`<div class="bism${tt}">${BISM}</div>`;h+=`<div class="pg${tt}">`}
@@ -581,21 +582,28 @@ const sh={c:$('#shC'),n:$('#shN'),p:$('#shP')};
 let W=innerWidth;
 function place(dx,anim){W=$('#reader').clientWidth||innerWidth;
  [['c',0],['n',-W],['p',W]].forEach(([k,off])=>{const e=sh[k];e.style.transition=anim?'transform .3s cubic-bezier(.22,.8,.3,1)':'none';e.style.transform=`translateX(${dx+off}px)`})}
-/* وضع الصورة: صفحات المصحف مع طبقة آيات قابلة للتحديد */
-const _pgc={};
-function pgData(p){return _pgc[p]||(_pgc[p]=fetch('pg/'+String(p).padStart(3,'0')+'.json').then(r=>r.json()).catch(()=>{delete _pgc[p];return null}))}
-function hyd(el){
- const p=+el.dataset.p;if(!p||el.dataset.h)return Promise.resolve();
- return pgData(p).then(d=>{if(!d||!el.isConnected||el.dataset.h)return;el.dataset.h=1;const ov=el.querySelector('.ov');let h='';
-  d.a.forEach(([s,a,x,y,w,hh])=>{h+=`<span class="ay" data-s="${s}" data-i="${a}" style="left:${x}%;top:${y}%;width:${w}%;height:${hh}%"></span>`});
-  d.e.forEach(([s,a,cx,cy,z])=>{h+=`<span class="num" style="left:${cx}%;top:${cy}%;--nw:${(z*1.08).toFixed(2)}">${a}</span>`});
-  d.h.forEach(([s,cy])=>{const so=S[s-1];if(so)h+=`<div class="stitle bn imgbn" data-st="${s}" style="top:${cy}%"><span class="bt">${sname(so)}</span></div>`});
-  ov.innerHTML=h;
-  if(el.closest('#shC')){refreshMarks();fitAll()}else fitAll()})}
-function hydAll(){window._hydP=null;if(st.vm!=='i')return;const L=[...document.querySelectorAll('#shC .imgp,#shN .imgp,#shP .imgp')];window._hydP=Promise.all(L.map(hyd))}
+/* وضع الصورة: صفحات المصحف مع طبقة آيات قابلة للتحديد (كل التخطيط في pg/all.json) */
+let _all=null,_allP=null;
+function loadAll(){return _allP||(_allP=fetch('pg/all.json').then(r=>r.json()).then(d=>{_all=d}).catch(()=>{_allP=null}))}
+function preImg(){if(st.vm!=='i')return;for(let q=page-3;q<=page+3;q++)if(q>=1&&q<=604&&q!==page){const i=new Image();i.src='pg/'+String(q).padStart(3,'0')+'.webp'}}
+function rot(d){
+ const A=[...sh.c.childNodes],N=[...sh.n.childNodes],P=[...sh.p.childNodes];
+ if(d>0){sh.p.replaceChildren(...A);sh.c.replaceChildren(...N);sh.n.innerHTML=page<604?pageHTML(page+1):''}
+ else{sh.n.replaceChildren(...A);sh.c.replaceChildren(...P);sh.p.innerHTML=page>1?pageHTML(page-1):''}
+ sh.c.scrollTop=sh.n.scrollTop=sh.p.scrollTop=0;place(0,false);refreshMarks();fitAll();preImg()}
+function imgPage(p){
+ const d=_all&&_all[p-1];if(!d)return '';const H=d.H,u=`url(pg/${String(p).padStart(3,'0')}.webp)`,pc=v=>(v/H*100).toFixed(3);
+ let h=`<div class="in imgp${st.fs>24?' zm':''}" data-p="${p}" style="--z:${(st.fs/24).toFixed(3)};aspect-ratio:1352/${H}">`;
+ d.s.forEach(([L,y0,y1,ny])=>{h+=`<div class="ln" style="top:${pc(ny)}%;height:${pc(y1-y0)}%;--sy:${y0};background-image:${u}"></div>`});
+ h+='<div class="ov">';
+ d.a.forEach(([s,a,x,y,w,hh])=>{h+=`<span class="ay" data-s="${s}" data-i="${a}" style="left:${x}%;top:${y}%;width:${w}%;height:${hh}%"></span>`});
+ d.e.forEach(([s,a,cx,cy,z])=>{h+=`<span class="num" style="left:${cx}%;top:${cy}%;--nw:${(z*1.08).toFixed(2)}">${a}</span>`});
+ d.h.forEach(([s,cy])=>{const so=S[s-1];if(so)h+=`<div class="stitle bn imgbn" data-st="${s}" style="top:${cy}%"><span class="bt">${sname(so)}</span></div>`});
+ return h+'</div></div>'}
 function fill(){
+ if(st.vm==='i'&&!_all){window._hydP=loadAll().then(()=>{if(st.vm==='i')fill()});return}
  sh.c.innerHTML=pageHTML(page);sh.n.innerHTML=page<604?pageHTML(page+1):'';sh.p.innerHTML=page>1?pageHTML(page-1):'';
- sh.c.scrollTop=sh.n.scrollTop=sh.p.scrollTop=0;place(0,false);refreshMarks();fitAll();hydAll()}
+ sh.c.scrollTop=sh.n.scrollTop=sh.p.scrollTop=0;place(0,false);refreshMarks();fitAll();preImg()}
 const _cv=document.createElement('canvas').getContext('2d');
 function fitBn(el){const t=el.querySelector('.bt');if(!t)return;const W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;
  const fam=getComputedStyle(t).fontFamily,txt=t.textContent;let fs=W*.14,m;
@@ -615,7 +623,7 @@ function pageChanged(){
 function flip(dir){
  const np=page+dir;if(busy||np<1||np>604)return;busy=true;clearSel();
  place(dir>0?W:-W,true);
- setTimeout(()=>{page=np;fill();pageChanged();busy=false},300)}
+ setTimeout(()=>{page=np;if(st.vm==='i'&&_all)rot(dir);else fill();pageChanged();busy=false},300)}
 function enterReader(){
  if(view==='home')history.pushState({v:'r'},'');
  view='reader';document.body.classList.remove('h');document.body.classList.add('rd');
@@ -707,7 +715,7 @@ function applySettings(){
  $('#dgA').classList.toggle('on',!!st.ar);$('#dgL').classList.toggle('on',!st.ar);applyDigits();
  $('#sw').innerHTML=BGS.filter(o=>!!o.d===st.dark).map(o=>{const on=o.d?(st.dark&&st.bgd===o.c):(!st.dark&&st.bg===o.c);return `<i data-c="${o.c}" ${o.d?'data-d="1"':''} style="background:${o.c}" class="${on?'on':''}"></i>`}).join('');
  applyBr();store.set('st',st);renderPst();
- if(_vm!==null&&_vm!==st.vm&&PAGES&&PAGES.length){_vm=st.vm;try{fill()}catch(e){}}_vm=st.vm;$$('.imgp').forEach(e=>e.style.setProperty('--z',(st.fs/24).toFixed(3)))}
+ if(_vm!==null&&_vm!==st.vm&&PAGES&&PAGES.length){_vm=st.vm;try{fill()}catch(e){}}_vm=st.vm;$$('.imgp').forEach(e=>{e.style.setProperty('--z',(st.fs/24).toFixed(3));e.classList.toggle('zm',st.fs>24)})}
 function setBr(v){st.br=Math.round(Math.min(1,Math.max(0.2,v))*100)/100;applyBr();store.set('st',st)}
 let lock=null;
 async function wake(){try{if(st.wake&&'wakeLock' in navigator){lock=await navigator.wakeLock.request('screen')}else if(lock){await lock.release();lock=null}}catch(e){}}
