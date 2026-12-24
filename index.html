@@ -571,6 +571,7 @@ $('#idxlist').onclick=onCard;$('#cont').onclick=onCard;
 function pageHTML(p){
  const list=PAGES[p];if(!list)return '';
  if(st.vm==='i')return `<div class="in imgp" data-p="${p}" style="--z:${(st.fs/24).toFixed(3)}"><img src="pg/${String(p).padStart(3,'0')}.webp" alt="صفحة ${p}" decoding="async" draggable="false"><div class="ov"></div></div>`;
+ const tight=p!==S[0].ayahs[0].p&&p!==S[1].ayahs[0].p;let h=`<div class="in${tight?' tight':''}"><div class="pg">`;
  list.forEach(({s,a})=>{
   if(a.i===1){h+='</div>';const tt=s.n>2?' tt':'';h+=`<div class="stitle bn${tt}" data-st="${s.n}"><span class="bt">${sname(s)}</span></div>`;if(s.n!==1&&s.n!==9)h+=`<div class="bism${tt}">${BISM}</div>`;h+=`<div class="pg${tt}">`}
   const w=a.t.split(' ').map(x=>`<span class="w">${esc(x)}</span>`).join(' ');
